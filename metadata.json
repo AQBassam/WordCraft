@@ -1,0 +1,6 @@
+{
+  "name": "WordCraft Junior - Early Literacy & Spelling Adventure",
+  "description": "An interactive educational spelling, writing, and early literacy game for primary-school children (Grades 1–4) featuring 8 engaging game modes, adaptive learning, and supportive feedback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

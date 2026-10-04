@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fredoka', cursive, system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: var(--font-display);
+  }
+}
+
+/* Dyslexia mode typography helper */
+.dyslexia-font {
+  letter-spacing: 0.05em !important;
+  word-spacing: 0.16em !important;
+  line-height: 1.8 !important;
+}
+
+/* High contrast mode */
+.high-contrast {
+  --tw-border-opacity: 1;
+}
+.high-contrast button {
+  border-width: 2px !important;
+}
+
+/* Tactile pushable button effect for kids */
+.btn-tactile {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+}
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+}
+
+.btn-tactile-emerald {
+  box-shadow: 0 4px 0 rgb(5 150 105);
+}
+.btn-tactile-emerald:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgb(5 150 105);
+}
+
+.btn-tactile-amber {
+  box-shadow: 0 4px 0 rgb(217 119 6);
+}
+.btn-tactile-amber:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgb(217 119 6);
+}
+
+.btn-tactile-sky {
+  box-shadow: 0 4px 0 rgb(2 132 199);
+}
+.btn-tactile-sky:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgb(2 132 199);
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
