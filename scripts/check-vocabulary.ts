@@ -8,7 +8,14 @@
  */
 import { VOCABULARY_LIST, CATEGORIES } from '../src/data/vocabulary.ts';
 import { PHONICS_STAGES, GRAPHEME_STAGE, joinGraphemes, stageIndex } from '../src/data/phonics.ts';
-import type { GameMode } from '../src/types/index.ts';
+import { GRADE1_DRAFT_WORDS } from '../src/data/grade1DraftWords.ts';
+import type { GameMode, WordItem } from '../src/types/index.ts';
+
+/** Every word list the app has: words children see, and drafts waiting for teacher review. */
+const WORD_LISTS: { name: string; words: WordItem[]; draft: boolean }[] = [
+  { name: 'vocabulary', words: VOCABULARY_LIST, draft: false },
+  { name: 'grade 1 draft', words: GRADE1_DRAFT_WORDS, draft: true },
+];
 
 const GAME_MODES: GameMode[] = [
   'picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake',
@@ -46,12 +53,18 @@ for (const stage of PHONICS_STAGES) {
 // ---------- Words ----------
 const categoryIds = new Set(CATEGORIES.map((c) => c.id));
 const wordIds = new Set<string>();
+const wordTexts = new Map<string, string>(); // spelling -> id
 
-for (const item of VOCABULARY_LIST) {
-  const where = `word "${item.id}"`;
+for (const { name, words, draft } of WORD_LISTS) for (const item of words) {
+  const where = `${name} word "${item.id}"`;
 
-  if (wordIds.has(item.id)) fail(where, 'id is used twice');
+  if (wordIds.has(item.id)) fail(where, 'id is used twice (ids must be unique across all word lists)');
   wordIds.add(item.id);
+  const sameSpelling = wordTexts.get(item.word);
+  // A new draft must not repeat a word the app already has (the app itself has orange / orange-color).
+  if (draft && sameSpelling) fail(where, `"${item.word}" is already in the app as "${sameSpelling}"`);
+  wordTexts.set(item.word, item.id);
+  if (draft && (!item.stage || !item.graphemes)) fail(where, 'draft words must have a stage and graphemes');
 
   if (!/^[a-z]+$/.test(item.word)) fail(where, `word "${item.word}" should be lowercase letters only`);
   if (BLOCKED_WORDS.has(item.word)) fail(where, 'this word is not allowed in the app');
@@ -119,6 +132,6 @@ if (errors.length > 0) {
 } else {
   console.log(
     `Vocabulary check passed: ${VOCABULARY_LIST.length} words (${tagged} tagged with a phonics stage), ` +
-      `${PHONICS_STAGES.length} phonics stages.`
+      `${GRADE1_DRAFT_WORDS.length} Grade 1 draft words, ${PHONICS_STAGES.length} phonics stages.`
   );
 }

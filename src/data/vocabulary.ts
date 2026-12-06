@@ -16,6 +16,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder', 'odd-one-out', 'sentence-scramble', 'word-sprint'],
     iconEmoji: '🐱',
     themeColor: 'amber',
+    graphemes: ['c', 'a', 't'],
+    stage: 'g1-s1-3',
+    pattern: 'c',
   },
   {
     id: 'dog',
@@ -31,6 +34,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder', 'odd-one-out', 'sentence-scramble', 'word-sprint'],
     iconEmoji: '🐶',
     themeColor: 'amber',
+    graphemes: ['d', 'o', 'g'],
+    stage: 'g1-s1-3',
+    pattern: 'o',
   },
   {
     id: 'fox',
@@ -46,6 +52,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🦊',
     themeColor: 'orange',
+    graphemes: ['f', 'o', 'x'],
+    stage: 'g1-s2-1',
+    pattern: 'x',
   },
   {
     id: 'cow',
@@ -76,6 +85,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🦆',
     themeColor: 'yellow',
+    graphemes: ['d', 'u', 'ck'],
+    stage: 'g1-s1-4',
+    pattern: 'u',
   },
   {
     id: 'frog',
@@ -91,6 +103,8 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🐸',
     themeColor: 'emerald',
+    graphemes: ['f', 'r', 'o', 'g'],
+    stage: 'g1-s2-4',
   },
   {
     id: 'bird',
@@ -121,6 +135,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🐟',
     themeColor: 'sky',
+    graphemes: ['f', 'i', 'sh'],
+    stage: 'g1-s2-3',
+    pattern: 'sh',
   },
   {
     id: 'bear',
@@ -213,6 +230,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🥚',
     themeColor: 'yellow',
+    graphemes: ['e', 'gg'],
+    stage: 'g1-s1-5',
+    pattern: 'gg',
   },
   {
     id: 'jam',
@@ -228,6 +248,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🍓',
     themeColor: 'rose',
+    graphemes: ['j', 'a', 'm'],
+    stage: 'g1-s2-1',
+    pattern: 'j',
   },
   {
     id: 'milk',
@@ -243,6 +266,8 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🥛',
     themeColor: 'sky',
+    graphemes: ['m', 'i', 'l', 'k'],
+    stage: 'g1-s2-4',
   },
   {
     id: 'cake',
@@ -395,6 +420,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🛏️',
     themeColor: 'indigo',
+    graphemes: ['b', 'e', 'd'],
+    stage: 'g1-s1-5',
+    pattern: 'b',
   },
   {
     id: 'rug',
@@ -410,6 +438,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🧶',
     themeColor: 'amber',
+    graphemes: ['r', 'u', 'g'],
+    stage: 'g1-s1-4',
+    pattern: 'r',
   },
   {
     id: 'door',
@@ -440,6 +471,8 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '💡',
     themeColor: 'yellow',
+    graphemes: ['l', 'a', 'm', 'p'],
+    stage: 'g1-s2-4',
   },
   {
     id: 'house',
@@ -500,6 +533,8 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '⏰',
     themeColor: 'sky',
+    graphemes: ['c', 'l', 'o', 'ck'],
+    stage: 'g1-s2-4',
   },
   {
     id: 'window',
@@ -547,6 +582,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🖊️',
     themeColor: 'sky',
+    graphemes: ['p', 'e', 'n'],
+    stage: 'g1-s1-4',
+    pattern: 'e',
   },
   {
     id: 'bag',
@@ -562,6 +600,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🎒',
     themeColor: 'purple',
+    graphemes: ['b', 'a', 'g'],
+    stage: 'g1-s1-5',
+    pattern: 'b',
   },
   {
     id: 'book',
@@ -592,6 +633,8 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🪑',
     themeColor: 'amber',
+    graphemes: ['d', 'e', 's', 'k'],
+    stage: 'g1-s2-4',
   },
   {
     id: 'bell',
@@ -607,6 +650,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🔔',
     themeColor: 'yellow',
+    graphemes: ['b', 'e', 'll'],
+    stage: 'g1-s1-5',
+    pattern: 'b',
   },
   {
     id: 'ruler',
@@ -684,6 +730,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '👩',
     themeColor: 'rose',
+    graphemes: ['m', 'o', 'm'],
+    stage: 'g1-s1-3',
+    pattern: 'o',
   },
   {
     id: 'dad',
@@ -699,6 +748,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '👨',
     themeColor: 'sky',
+    graphemes: ['d', 'a', 'd'],
+    stage: 'g1-s1-2',
+    pattern: 'd',
   },
   {
     id: 'baby',
@@ -791,6 +843,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🔴',
     themeColor: 'rose',
+    graphemes: ['r', 'e', 'd'],
+    stage: 'g1-s1-4',
+    pattern: 'r',
   },
   {
     id: 'blue',
@@ -821,6 +876,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🌸',
     themeColor: 'pink',
+    graphemes: ['p', 'i', 'nk'],
+    stage: 'g1-s2-3',
+    pattern: 'nk',
   },
   {
     id: 'green',
@@ -851,6 +909,8 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '⚫',
     themeColor: 'slate',
+    graphemes: ['b', 'l', 'a', 'ck'],
+    stage: 'g1-s2-4',
   },
   {
     id: 'white',
@@ -913,6 +973,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '☀️',
     themeColor: 'yellow',
+    graphemes: ['s', 'u', 'n'],
+    stage: 'g1-s1-4',
+    pattern: 'u',
   },
   {
     id: 'moon',
@@ -1095,6 +1158,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🦵',
     themeColor: 'amber',
+    graphemes: ['l', 'e', 'g'],
+    stage: 'g1-s1-5',
+    pattern: 'l',
   },
   {
     id: 'hand',
@@ -1110,6 +1176,8 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '✋',
     themeColor: 'amber',
+    graphemes: ['h', 'a', 'n', 'd'],
+    stage: 'g1-s2-4',
   },
   {
     id: 'foot',
@@ -1187,6 +1255,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🚌',
     themeColor: 'yellow',
+    graphemes: ['b', 'u', 's'],
+    stage: 'g1-s1-5',
+    pattern: 'b',
   },
   {
     id: 'van',
@@ -1202,6 +1273,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🚐',
     themeColor: 'sky',
+    graphemes: ['v', 'a', 'n'],
+    stage: 'g1-s2-1',
+    pattern: 'v',
   },
   {
     id: 'car',
@@ -1262,6 +1336,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🚢',
     themeColor: 'sky',
+    graphemes: ['sh', 'i', 'p'],
+    stage: 'g1-s2-3',
+    pattern: 'sh',
   },
   {
     id: 'train',
@@ -1307,6 +1384,8 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🚛',
     themeColor: 'rose',
+    graphemes: ['t', 'r', 'u', 'ck'],
+    stage: 'g1-s2-4',
   },
   {
     id: 'rocket',
@@ -1339,6 +1418,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '👒',
     themeColor: 'amber',
+    graphemes: ['h', 'a', 't'],
+    stage: 'g1-s1-5',
+    pattern: 'h',
   },
   {
     id: 'cap',
@@ -1354,6 +1436,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🧢',
     themeColor: 'sky',
+    graphemes: ['c', 'a', 'p'],
+    stage: 'g1-s1-3',
+    pattern: 'c',
   },
   {
     id: 'shoe',
@@ -1384,6 +1469,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🧦',
     themeColor: 'rose',
+    graphemes: ['s', 'o', 'ck'],
+    stage: 'g1-s1-3',
+    pattern: 'o',
   },
   {
     id: 'coat',
@@ -1429,6 +1517,8 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '👗',
     themeColor: 'rose',
+    graphemes: ['d', 'r', 'e', 'ss'],
+    stage: 'g1-s2-4',
   },
   {
     id: 'shirt',
@@ -1459,6 +1549,8 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '👖',
     themeColor: 'indigo',
+    graphemes: ['p', 'a', 'n', 't', 's'],
+    stage: 'g1-s2-4',
   },
   {
     id: 'jacket',
@@ -1491,6 +1583,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '☕',
     themeColor: 'amber',
+    graphemes: ['c', 'u', 'p'],
+    stage: 'g1-s1-4',
+    pattern: 'u',
   },
   {
     id: 'box',
@@ -1506,6 +1601,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '📦',
     themeColor: 'amber',
+    graphemes: ['b', 'o', 'x'],
+    stage: 'g1-s2-1',
+    pattern: 'x',
   },
   {
     id: 'toy',
@@ -1551,6 +1649,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '💍',
     themeColor: 'sky',
+    graphemes: ['r', 'i', 'ng'],
+    stage: 'g1-s2-3',
+    pattern: 'ng',
   },
   {
     id: 'ball',
@@ -1611,6 +1712,8 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🖌️',
     themeColor: 'indigo',
+    graphemes: ['b', 'r', 'u', 'sh'],
+    stage: 'g1-s2-4',
   },
   {
     id: 'blanket',
@@ -1643,6 +1746,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🦇',
     themeColor: 'slate',
+    graphemes: ['b', 'a', 't'],
+    stage: 'g1-s1-5',
+    pattern: 'b',
   },
   {
     id: 'net',
@@ -1658,6 +1764,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🥅',
     themeColor: 'emerald',
+    graphemes: ['n', 'e', 't'],
+    stage: 'g1-s1-4',
+    pattern: 'e',
   },
   {
     id: 'pan',
@@ -1673,6 +1782,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🍳',
     themeColor: 'amber',
+    graphemes: ['p', 'a', 'n'],
+    stage: 'g1-s1-2',
+    pattern: 'n',
   },
   {
     id: 'zip',
@@ -1688,6 +1800,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🤐',
     themeColor: 'sky',
+    graphemes: ['z', 'i', 'p'],
+    stage: 'g1-s2-2',
+    pattern: 'z',
   },
   {
     id: 'map',
@@ -1703,6 +1818,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🗺️',
     themeColor: 'amber',
+    graphemes: ['m', 'a', 'p'],
+    stage: 'g1-s1-2',
+    pattern: 'm',
   },
   {
     id: 'top',
@@ -1718,6 +1836,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🪀',
     themeColor: 'rose',
+    graphemes: ['t', 'o', 'p'],
+    stage: 'g1-s1-3',
+    pattern: 'o',
   },
   {
     id: 'fin',
@@ -1733,6 +1854,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🦈',
     themeColor: 'sky',
+    graphemes: ['f', 'i', 'n'],
+    stage: 'g1-s1-5',
+    pattern: 'f',
   },
   {
     id: 'pot',
@@ -1748,6 +1872,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🪴',
     themeColor: 'amber',
+    graphemes: ['p', 'o', 't'],
+    stage: 'g1-s1-3',
+    pattern: 'o',
   },
   {
     id: 'rock',
@@ -1763,6 +1890,9 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🪨',
     themeColor: 'slate',
+    graphemes: ['r', 'o', 'ck'],
+    stage: 'g1-s1-4',
+    pattern: 'r',
   },
   {
     id: 'wind',
@@ -1778,6 +1908,8 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '💨',
     themeColor: 'sky',
+    graphemes: ['w', 'i', 'n', 'd'],
+    stage: 'g1-s2-4',
   },
   {
     id: 'nest',
@@ -1793,6 +1925,8 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🪹',
     themeColor: 'amber',
+    graphemes: ['n', 'e', 's', 't'],
+    stage: 'g1-s2-4',
   },
   {
     id: 'flag',
@@ -1808,6 +1942,8 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🚩',
     themeColor: 'rose',
+    graphemes: ['f', 'l', 'a', 'g'],
+    stage: 'g1-s2-4',
   },
   {
     id: 'kite',
@@ -1838,6 +1974,8 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🌱',
     themeColor: 'emerald',
+    graphemes: ['p', 'l', 'a', 'n', 't'],
+    stage: 'g1-s2-4',
   },
   {
     id: 'glass',
@@ -1853,6 +1991,8 @@ export const VOCABULARY_LIST: WordItem[] = [
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder'],
     iconEmoji: '🥛',
     themeColor: 'sky',
+    graphemes: ['g', 'l', 'a', 'ss'],
+    stage: 'g1-s2-4',
   },
   {
     id: 'plate',

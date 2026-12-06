@@ -7,6 +7,7 @@
     "dev": "vite --port=3000",
     "build": "node scripts/check-vocabulary.ts && vite build",
     "check:words": "node scripts/check-vocabulary.ts",
+    "review:words": "node scripts/export-word-review.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit"
