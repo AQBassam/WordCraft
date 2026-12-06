@@ -59,7 +59,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             </h1>
 
             <p className="text-sm sm:text-base font-medium text-amber-950/80 leading-relaxed">
-              Explore 8 playful literacy games. See words come alive with pictures, hear crystal-clear pronunciations, and collect learning stars!
+              Explore 12 playful literacy games. See words come alive with pictures, hear crystal-clear pronunciations, and collect learning stars!
             </p>
 
             {/* Quick Action Buttons */}
