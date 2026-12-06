@@ -44,7 +44,7 @@ npm install
 npm run dev      # http://localhost:3000
 npm run lint     # tsc --noEmit (type-check only, there is no ESLint)
 npm run check:words  # check the word list and phonics stages
-npm run review:words # rewrite docs/word-review/grade-1.md and grade-2.md, the teacher review sheets
+npm run review:words # rewrite docs/word-review/grade-N.md, the teacher review sheets
 npm run build    # runs check:words, then builds the static site in dist/
 npm run preview  # serve dist/
 ```
@@ -59,9 +59,9 @@ the browser.
   (`CATEGORIES`) and the 4 levels (`LEVEL_DESCRIPTIONS`).
 - `src/data/phonics.ts`: `PHONICS_STAGES`, the order sounds are taught from Grade 1 to Grade 4,
   and helpers (`joinGraphemes`, `isWordOpen`). Progression is by sound first, theme second.
-- `src/data/grade1DraftWords.ts` and `grade2DraftWords.ts`: new words waiting for teacher
+- `src/data/gradeNDraftWords.ts` (Grades 1-4): new words waiting for teacher
   review. They are not in `VOCABULARY_LIST`, so children don't see them. Once a teacher approves
-  a word in `docs/word-review/grade-1.md` or `grade-2.md`, move it into `vocabulary.ts`.
+  a word in its sheet `docs/word-review/grade-N.md`, move it into `vocabulary.ts`.
 - `src/types/index.ts`: `WordItem`, `WordCategory`, `GameMode` (12 games), `AppSettings`,
   `UserProgress`, `ScreenType`.
 - `src/components/games/`: one component per game mode.

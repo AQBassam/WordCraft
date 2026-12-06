@@ -1,6 +1,6 @@
 /// <reference types="node" />
 /**
- * Writes the teacher review sheets: docs/word-review/grade-1.md and grade-2.md
+ * Writes the teacher review sheets, one per grade: docs/word-review/grade-N.md
  * Run: npm run review:words
  *
  * Each sheet lists a grade's words stage by stage, both words already in the app and new drafts,
@@ -10,6 +10,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { VOCABULARY_LIST } from '../src/data/vocabulary.ts';
 import { GRADE1_DRAFT_WORDS } from '../src/data/grade1DraftWords.ts';
 import { GRADE2_DRAFT_WORDS } from '../src/data/grade2DraftWords.ts';
+import { GRADE3_DRAFT_WORDS } from '../src/data/grade3DraftWords.ts';
 import { PHONICS_STAGES } from '../src/data/phonics.ts';
 import type { Grade, WordItem } from '../src/types/index.ts';
 
@@ -19,6 +20,7 @@ const cell = (text: string) => text.replace(/\|/g, '\\|');
 const SHEETS: { grade: Grade; drafts: WordItem[]; english: string; arabic: string }[] = [
   { grade: 1, drafts: GRADE1_DRAFT_WORDS, english: 'Grade 1', arabic: 'الصف الأول' },
   { grade: 2, drafts: GRADE2_DRAFT_WORDS, english: 'Grade 2', arabic: 'الصف الثاني' },
+  { grade: 3, drafts: GRADE3_DRAFT_WORDS, english: 'Grade 3', arabic: 'الصف الثالث' },
 ];
 
 const rows = (words: WordItem[], status: string) =>

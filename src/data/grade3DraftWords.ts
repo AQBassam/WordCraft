@@ -1,0 +1,238 @@
+import type { GameMode, WordItem } from '../types';
+
+/**
+ * New Grade 3 words, written for WordCraft, waiting for review by pilot teachers.
+ *
+ * They are NOT in VOCABULARY_LIST yet, so children do not see them. A teacher checks each
+ * word's Arabic meaning, sentence and picture (see docs/word-review/grade-3.md); approved words
+ * then move into src/data/vocabulary.ts.
+ *
+ * Together with the words already in VOCABULARY_LIST that are tagged with a Grade 3 stage
+ * (kitchen, apple, rabbit, window ...), they give every Grade 3 phonics stage words a child can
+ * sound out. Grade 3 also plays the sentence games, so every game is open.
+ */
+const G3_GAMES: GameMode[] = [
+  'picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word',
+  'spelling-mistake', 'memory-match', 'complete-sentence', 'word-builder',
+  'odd-one-out', 'sentence-scramble', 'word-sprint',
+];
+
+export const GRADE3_DRAFT_WORDS: WordItem[] = [
+  // ---------- g3-s1-1: ure, are, tch ----------
+  {
+    id: 'picture', word: 'picture', category: 'school', difficulty: 3, phoneticGuide: '/ˈpɪktʃər/',
+    definition: 'A drawing, painting or photo of something.',
+    arabicMeaning: 'صُورَة',
+    sampleSentence: 'I drew a picture of my school.',
+    sentenceBlank: 'I drew a _____ of my school.',
+    commonMisspellings: ['pikture', 'pictur', 'picsher'],
+    compatibleGames: G3_GAMES, iconEmoji: '🖼️', themeColor: 'purple',
+    graphemes: ['p', 'i', 'c', 't', 'ure'], stage: 'g3-s1-1', pattern: 'ure',
+  },
+  {
+    id: 'treasure', word: 'treasure', category: 'everyday', difficulty: 3, phoneticGuide: '/ˈtreʒər/',
+    definition: 'Gold and jewels hidden in a box.',
+    arabicMeaning: 'كَنْز',
+    sampleSentence: 'The pirates hid the treasure on an island.',
+    sentenceBlank: 'The pirates hid the _____ on an island.',
+    commonMisspellings: ['tresure', 'treasur', 'treazure'],
+    compatibleGames: G3_GAMES, iconEmoji: '💎', themeColor: 'amber',
+    graphemes: ['t', 'r', 'ea', 's', 'ure'], stage: 'g3-s1-1', pattern: 'ure',
+  },
+  {
+    id: 'square', word: 'square', category: 'school', difficulty: 3, phoneticGuide: '/skwɛər/',
+    definition: 'A shape with four sides that are all the same length.',
+    arabicMeaning: 'مُرَبَّع',
+    sampleSentence: 'Draw a square on your page.',
+    sentenceBlank: 'Draw a _____ on your page.',
+    commonMisspellings: ['sqare', 'squair', 'skware'],
+    compatibleGames: G3_GAMES, iconEmoji: '🟥', themeColor: 'purple',
+    graphemes: ['s', 'qu', 'are'], stage: 'g3-s1-1', pattern: 'are',
+  },
+  {
+    id: 'watch', word: 'watch', category: 'everyday', difficulty: 3, phoneticGuide: '/wɒtʃ/',
+    definition: 'A small clock you wear on your wrist.',
+    arabicMeaning: 'سَاعَةُ يَد',
+    sampleSentence: 'My father gave me a new watch.',
+    sentenceBlank: 'My father gave me a new _____.',
+    commonMisspellings: ['wach', 'woch', 'wotch'],
+    compatibleGames: G3_GAMES, iconEmoji: '⌚', themeColor: 'indigo',
+    graphemes: ['w', 'a', 'tch'], stage: 'g3-s1-1', pattern: 'tch',
+  },
+
+  // ---------- g3-s1-2: three consonants together ----------
+  {
+    id: 'string', word: 'string', category: 'everyday', difficulty: 3, phoneticGuide: '/strɪŋ/',
+    definition: 'A long thin piece of thread used to tie things.',
+    arabicMeaning: 'خَيْط',
+    sampleSentence: 'Tie the kite to a long string.',
+    sentenceBlank: 'Tie the kite to a long _____.',
+    commonMisspellings: ['strng', 'strin', 'streng'],
+    compatibleGames: G3_GAMES, iconEmoji: '🧵', themeColor: 'rose',
+    graphemes: ['s', 't', 'r', 'i', 'ng'], stage: 'g3-s1-2', pattern: 'ng',
+  },
+  {
+    id: 'street', word: 'street', category: 'transport', difficulty: 3, phoneticGuide: '/striːt/',
+    definition: 'A road in a town with houses or shops.',
+    arabicMeaning: 'شَارِع',
+    sampleSentence: 'Look both ways before you cross the street.',
+    sentenceBlank: 'Look both ways before you cross the _____.',
+    commonMisspellings: ['stret', 'streat', 'sreet'],
+    compatibleGames: G3_GAMES, iconEmoji: '🛣️', themeColor: 'sky',
+    graphemes: ['s', 't', 'r', 'ee', 't'], stage: 'g3-s1-2', pattern: 'ee',
+  },
+  {
+    id: 'screen', word: 'screen', category: 'school', difficulty: 3, phoneticGuide: '/skriːn/',
+    definition: 'The flat glass part of a computer or TV where you see pictures.',
+    arabicMeaning: 'شَاشَة',
+    sampleSentence: 'The teacher shows a video on the screen.',
+    sentenceBlank: 'The teacher shows a video on the _____.',
+    commonMisspellings: ['skreen', 'screan', 'sceen'],
+    compatibleGames: G3_GAMES, iconEmoji: '🖥️', themeColor: 'purple',
+    graphemes: ['s', 'c', 'r', 'ee', 'n'], stage: 'g3-s1-2', pattern: 'ee',
+  },
+  {
+    id: 'straw', word: 'straw', category: 'food', difficulty: 3, phoneticGuide: '/strɔː/',
+    definition: 'A thin tube you use to drink juice.',
+    arabicMeaning: 'مَصَّاصَة',
+    sampleSentence: 'I drink my juice with a straw.',
+    sentenceBlank: 'I drink my juice with a _____.',
+    commonMisspellings: ['stror', 'strau', 'sraw'],
+    compatibleGames: G3_GAMES, iconEmoji: '🥤', themeColor: 'rose',
+    graphemes: ['s', 't', 'r', 'aw'], stage: 'g3-s1-2', pattern: 'aw',
+  },
+  {
+    id: 'strong', word: 'strong', category: 'body', difficulty: 3, phoneticGuide: '/strɒŋ/',
+    definition: 'Able to lift heavy things.',
+    arabicMeaning: 'قَوِيّ',
+    sampleSentence: 'My brother is strong and can carry the box.',
+    sentenceBlank: 'My brother is _____ and can carry the box.',
+    commonMisspellings: ['strog', 'strongg', 'srong'],
+    compatibleGames: G3_GAMES, iconEmoji: '💪', themeColor: 'orange',
+    graphemes: ['s', 't', 'r', 'o', 'ng'], stage: 'g3-s1-2', pattern: 'ng',
+  },
+  {
+    id: 'splash', word: 'splash', category: 'nature', difficulty: 3, phoneticGuide: '/splæʃ/',
+    definition: 'The sound and drops when something falls into water.',
+    arabicMeaning: 'رَشَّةُ مَاء',
+    sampleSentence: 'The ball fell in the pool with a big splash.',
+    sentenceBlank: 'The ball fell in the pool with a big _____.',
+    commonMisspellings: ['spash', 'splach', 'splashe'],
+    compatibleGames: G3_GAMES, iconEmoji: '💦', themeColor: 'sky',
+    graphemes: ['s', 'p', 'l', 'a', 'sh'], stage: 'g3-s1-2', pattern: 'sh',
+  },
+  {
+    id: 'spring', word: 'spring', category: 'nature', difficulty: 3, phoneticGuide: '/sprɪŋ/',
+    definition: 'The time of year when flowers start to grow.',
+    arabicMeaning: 'رَبِيع',
+    sampleSentence: 'The flowers open in spring.',
+    sentenceBlank: 'The flowers open in _____.',
+    commonMisspellings: ['sping', 'spreng', 'sprin'],
+    compatibleGames: G3_GAMES, iconEmoji: '🌸', themeColor: 'emerald',
+    graphemes: ['s', 'p', 'r', 'i', 'ng'], stage: 'g3-s1-2', pattern: 'ng',
+  },
+
+  // ---------- g3-s2-1: word endings and double letters ----------
+  {
+    id: 'candle', word: 'candle', category: 'home', difficulty: 3, phoneticGuide: '/ˈkændəl/',
+    definition: 'A stick of wax that gives light when it burns.',
+    arabicMeaning: 'شَمْعَة',
+    sampleSentence: 'We light a candle when the power goes off.',
+    sentenceBlank: 'We light a _____ when the power goes off.',
+    commonMisspellings: ['candel', 'kandle', 'candl'],
+    compatibleGames: G3_GAMES, iconEmoji: '🕯️', themeColor: 'amber',
+    graphemes: ['c', 'a', 'n', 'd', 'le'], stage: 'g3-s2-1', pattern: 'le',
+  },
+  {
+    id: 'bottle', word: 'bottle', category: 'food', difficulty: 3, phoneticGuide: '/ˈbɒtəl/',
+    definition: 'A container for water or juice, with a narrow top.',
+    arabicMeaning: 'زُجَاجَة',
+    sampleSentence: 'I take a bottle of water to school.',
+    sentenceBlank: 'I take a _____ of water to school.',
+    commonMisspellings: ['botle', 'bottel', 'botel'],
+    compatibleGames: G3_GAMES, iconEmoji: '🍼', themeColor: 'sky',
+    graphemes: ['b', 'o', 'tt', 'le'], stage: 'g3-s2-1', pattern: 'tt',
+  },
+  {
+    id: 'puzzle', word: 'puzzle', category: 'everyday', difficulty: 3, phoneticGuide: '/ˈpʌzəl/',
+    definition: 'A game where you fit small pieces together to make a picture.',
+    arabicMeaning: 'أُحْجِيَّة',
+    sampleSentence: 'We finished the puzzle together.',
+    sentenceBlank: 'We finished the _____ together.',
+    commonMisspellings: ['puzle', 'puzzel', 'pazzle'],
+    compatibleGames: G3_GAMES, iconEmoji: '🧩', themeColor: 'purple',
+    graphemes: ['p', 'u', 'zz', 'le'], stage: 'g3-s2-1', pattern: 'le',
+  },
+  {
+    id: 'eagle', word: 'eagle', category: 'animals', difficulty: 3, phoneticGuide: '/ˈiːɡəl/',
+    definition: 'A big strong bird that flies high in the sky.',
+    arabicMeaning: 'عُقَاب',
+    sampleSentence: 'An eagle flies over the mountains.',
+    sentenceBlank: 'An _____ flies over the mountains.',
+    commonMisspellings: ['egle', 'eagel', 'eegle'],
+    compatibleGames: G3_GAMES, iconEmoji: '🦅', themeColor: 'amber',
+    graphemes: ['ea', 'g', 'le'], stage: 'g3-s2-1', pattern: 'le',
+  },
+  {
+    id: 'swimming', word: 'swimming', category: 'everyday', difficulty: 3, phoneticGuide: '/ˈswɪmɪŋ/',
+    definition: 'Moving through water with your arms and legs.',
+    arabicMeaning: 'سِبَاحَة',
+    sampleSentence: 'We go swimming in the sea on Friday.',
+    sentenceBlank: 'We go _____ in the sea on Friday.',
+    commonMisspellings: ['swiming', 'swimmin', 'swimmeng'],
+    compatibleGames: G3_GAMES, iconEmoji: '🏊', themeColor: 'sky',
+    graphemes: ['s', 'w', 'i', 'mm', 'i', 'ng'], stage: 'g3-s2-1', pattern: 'mm',
+  },
+  {
+    id: 'running', word: 'running', category: 'everyday', difficulty: 3, phoneticGuide: '/ˈrʌnɪŋ/',
+    definition: 'Moving fast on your feet.',
+    arabicMeaning: 'جَرْي',
+    sampleSentence: 'The children are running in the playground.',
+    sentenceBlank: 'The children are _____ in the playground.',
+    commonMisspellings: ['runing', 'runnin', 'ranning'],
+    compatibleGames: G3_GAMES, iconEmoji: '🏃', themeColor: 'orange',
+    graphemes: ['r', 'u', 'nn', 'i', 'ng'], stage: 'g3-s2-1', pattern: 'nn',
+  },
+  {
+    id: 'dishes', word: 'dishes', category: 'home', difficulty: 3, phoneticGuide: '/ˈdɪʃɪz/',
+    definition: 'Plates and bowls we eat from.',
+    arabicMeaning: 'صُحُون',
+    sampleSentence: 'I help my mother wash the dishes.',
+    sentenceBlank: 'I help my mother wash the _____.',
+    commonMisspellings: ['dishs', 'dishis', 'dishez'],
+    compatibleGames: G3_GAMES, iconEmoji: '🍽️', themeColor: 'sky',
+    graphemes: ['d', 'i', 'sh', 'e', 's'], stage: 'g3-s2-1', pattern: 'sh',
+  },
+
+  // ---------- g3-s2-2: two-syllable words ----------
+  {
+    id: 'camel', word: 'camel', category: 'animals', difficulty: 3, phoneticGuide: '/ˈkæməl/',
+    definition: 'A tall desert animal with a hump on its back.',
+    arabicMeaning: 'جَمَل',
+    sampleSentence: 'The camel walks slowly across the desert.',
+    sentenceBlank: 'The _____ walks slowly across the desert.',
+    commonMisspellings: ['camle', 'kamel', 'camal'],
+    compatibleGames: G3_GAMES, iconEmoji: '🐪', themeColor: 'amber',
+    graphemes: ['c', 'a', 'm', 'e', 'l'], stage: 'g3-s2-2',
+  },
+  {
+    id: 'desert', word: 'desert', category: 'nature', difficulty: 3, phoneticGuide: '/ˈdezərt/',
+    definition: 'A big dry place with lots of sand and very little rain.',
+    arabicMeaning: 'صَحْرَاء',
+    sampleSentence: 'We camp in the desert in winter.',
+    sentenceBlank: 'We camp in the _____ in winter.',
+    commonMisspellings: ['desirt', 'dezert', 'desart'],
+    compatibleGames: G3_GAMES, iconEmoji: '🏜️', themeColor: 'amber',
+    graphemes: ['d', 'e', 's', 'er', 't'], stage: 'g3-s2-2',
+  },
+  {
+    id: 'basket', word: 'basket', category: 'home', difficulty: 3, phoneticGuide: '/ˈbæskɪt/',
+    definition: 'A container made of woven palm leaves or straw.',
+    arabicMeaning: 'سَلَّة',
+    sampleSentence: 'Grandma puts the dates in a basket.',
+    sentenceBlank: 'Grandma puts the dates in a _____.',
+    commonMisspellings: ['baskit', 'baskat', 'bascet'],
+    compatibleGames: G3_GAMES, iconEmoji: '🧺', themeColor: 'amber',
+    graphemes: ['b', 'a', 's', 'k', 'e', 't'], stage: 'g3-s2-2',
+  },
+];
