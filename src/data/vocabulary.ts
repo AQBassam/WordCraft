@@ -1,4 +1,4 @@
-import { WordItem, WordCategory } from '../types';
+import type { WordItem, WordCategory } from '../types';
 
 export const VOCABULARY_LIST: WordItem[] = [
   // ================= ANIMALS =================
@@ -1622,7 +1622,7 @@ export const VOCABULARY_LIST: WordItem[] = [
     arabicMeaning: 'بَطَّانِيَّة',
     sampleSentence: 'She pulled the warm fleece blanket up under her chin.',
     sentenceBlank: 'She pulled the warm fleece _____ up under her chin.',
-    commonMisspellings: ['blankit', 'blanket', 'blanquet'],
+    commonMisspellings: ['blankit', 'blankut', 'blanquet'],
     compatibleGames: ['picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake', 'memory-match', 'complete-sentence'],
     iconEmoji: '🛌',
     themeColor: 'indigo',

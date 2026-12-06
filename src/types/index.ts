@@ -27,6 +27,21 @@ export type GameMode =
 
 export type LearningLevel = 1 | 2 | 3 | 4;
 
+/** School grade in Cycle One. */
+export type Grade = 1 | 2 | 3 | 4;
+export type Semester = 1 | 2;
+
+/** One step in the order sounds are taught (see src/data/phonics.ts). */
+export interface PhonicsStage {
+  id: string; // e.g. 'g1-s1-1'
+  grade: Grade;
+  semester: Semester;
+  label: string; // short name shown to teachers
+  example: string; // two example words
+  graphemes: string[]; // sounds first taught at this stage ('sh', 'ai', 'a-e')
+  trickyWords: string[]; // common words taught by sight at this stage
+}
+
 export interface WordItem {
   id: string;
   word: string;
@@ -41,6 +56,16 @@ export interface WordItem {
   compatibleGames: GameMode[];
   iconEmoji: string;
   themeColor: string; // Tailwind color token like 'emerald', 'sky', 'amber', 'rose', 'indigo'
+
+  // Phonics progression (being added word by word; see src/data/phonics.ts).
+  /** The word split into sounds as written; a split digraph is one item: cake = ['c', 'a-e', 'k']. */
+  graphemes?: string[];
+  /** Id of the first phonics stage at which a child can be given this word. */
+  stage?: string;
+  /** The sound this word practises, e.g. 'ai' in rain. Must be one of `graphemes`. */
+  pattern?: string;
+  /** A common word taught by sight because it does not follow the sounds taught so far. */
+  tricky?: boolean;
 }
 
 export interface ActivityStats {
