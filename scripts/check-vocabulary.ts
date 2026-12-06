@@ -9,12 +9,14 @@
 import { VOCABULARY_LIST, CATEGORIES } from '../src/data/vocabulary.ts';
 import { PHONICS_STAGES, GRAPHEME_STAGE, joinGraphemes, stageIndex } from '../src/data/phonics.ts';
 import { GRADE1_DRAFT_WORDS } from '../src/data/grade1DraftWords.ts';
+import { GRADE2_DRAFT_WORDS } from '../src/data/grade2DraftWords.ts';
 import type { GameMode, WordItem } from '../src/types/index.ts';
 
 /** Every word list the app has: words children see, and drafts waiting for teacher review. */
 const WORD_LISTS: { name: string; words: WordItem[]; draft: boolean }[] = [
   { name: 'vocabulary', words: VOCABULARY_LIST, draft: false },
   { name: 'grade 1 draft', words: GRADE1_DRAFT_WORDS, draft: true },
+  { name: 'grade 2 draft', words: GRADE2_DRAFT_WORDS, draft: true },
 ];
 
 const GAME_MODES: GameMode[] = [
@@ -132,6 +134,6 @@ if (errors.length > 0) {
 } else {
   console.log(
     `Vocabulary check passed: ${VOCABULARY_LIST.length} words (${tagged} tagged with a phonics stage), ` +
-      `${GRADE1_DRAFT_WORDS.length} Grade 1 draft words, ${PHONICS_STAGES.length} phonics stages.`
+      `${GRADE1_DRAFT_WORDS.length} Grade 1 and ${GRADE2_DRAFT_WORDS.length} Grade 2 draft words, ${PHONICS_STAGES.length} phonics stages.`
   );
 }
