@@ -41,7 +41,7 @@ Semester 1. New sounds: g, o, c, k, ck.
 | 🧢 | **cap** | قُبَّعَةٌ رِيَاضِيَّة | The baseball player adjusted his team cap in the sun. | in the app / في التطبيق | |
 | 🧦 | **sock** | جَوْرَب | He pulled a cozy striped wool sock onto his cold foot. | in the app / في التطبيق | |
 | 🌀 | **top** | دُوَّامَة | He spun the bright wooden top across the smooth floor. | in the app / في التطبيق | |
-| 🪴 | **pot** | قِدْر | We planted a red tulip bulb in the clay flower pot. | in the app / في التطبيق | |
+| 🍲 | **pot** | قِدْر | Mum cooks rice in a big pot. | in the app / في التطبيق | |
 
 ## g1-s1-4: e, u, r
 
@@ -101,7 +101,7 @@ Semester 2. New sounds: y, z, zz, qu. Sight words: he, she, we, me, be.
 
 | | Word | المعنى | Sentence | Status / الحالة | Note / ملاحظة |
 |---|---|---|---|---|---|
-| 🤐 | **zip** | سَحَّاب | Zip your school bag so your books stay inside. | in the app / في التطبيق | |
+| 🤐 | **zip** | سَحَّاب | The zip on my pencil case is stuck. | in the app / في التطبيق | |
 
 ## g1-s2-3: sh, ch, th, ng, nk
 
@@ -144,6 +144,6 @@ Semester 2. New sounds: (no new sounds).
 | 🪹 | **nest** | عُشّ | Two speckled eggs rested safely inside the robin nest. | in the app / في التطبيق | |
 | 🚩 | **flag** | عَلَم | The colorful school flag waved in the morning breeze. | in the app / في التطبيق | |
 | 🌱 | **plant** | نَبْتَة | Remember to water the potted plant on the sunny porch. | in the app / في التطبيق | |
-| 🥛 | **glass** | كُوبٌ زُجَاجِيّ | She poured chilled apple cider into a tall drinking glass. | in the app / في التطبيق | |
+| 🥛 | **glass** | كُوبٌ زُجَاجِيّ | I drink a glass of cold water. | in the app / في التطبيق | |
 
 Total: 75 words, of which 23 are new drafts.

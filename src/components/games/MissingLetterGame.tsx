@@ -7,24 +7,13 @@ import { FeedbackBanner } from '../FeedbackBanner';
 import { VOCABULARY_LIST } from '../../data/vocabulary';
 import { wordPoolService } from '../../services/wordPoolService';
 import { shuffle } from '../../utils/soundTiles';
+import { COMMON_SHORT_WORDS } from '../../data/commonWords';
 
 /**
  * Words a wrong letter must not spell: the app's words and common short words children know,
  * so a missing-letter puzzle has only one right answer.
  */
-const REAL_WORDS = new Set([
-  ...VOCABULARY_LIST.map((w) => w.word),
-  'bad', 'bag', 'bat', 'bed', 'beg', 'bet', 'big', 'bin', 'bit', 'bud', 'bug', 'bun', 'but',
-  'can', 'cap', 'cop', 'cot', 'cub', 'cup', 'cut', 'dig', 'dim', 'dot', 'dug', 'fan', 'fat', 'fig', 'fin',
-  'fit', 'fun', 'got', 'gum', 'had', 'gap', 'has', 'hat', 'hen', 'hid', 'him', 'hip', 'his',
-  'hit', 'hop', 'hot', 'hug', 'hum', 'hut', 'jam', 'jet', 'jog', 'kid', 'kit', 'led', 'leg',
-  'let', 'lid', 'lip', 'lit', 'log', 'lot', 'mad', 'man', 'map', 'mat', 'men', 'met', 'mix',
-  'mop', 'mud', 'mug', 'nap', 'net', 'nod', 'not', 'nut', 'pad', 'pan', 'pat', 'peg', 'pen',
-  'pet', 'pin', 'pit', 'pod', 'pop', 'pot', 'pun', 'pup', 'rag', 'ram', 'ran', 'rat',
-  'red', 'rib', 'rid', 'rig', 'rip', 'rod', 'rot', 'rub', 'rug', 'run', 'sad', 'sat', 'set', 'sip',
-  'sit', 'six', 'sob', 'sun', 'tab', 'tag', 'tan', 'tap', 'ten', 'tin', 'tip', 'top', 'tub',
-  'tug', 'van', 'vet', 'wag', 'web', 'wet', 'wig', 'win', 'yes', 'yet', 'zip',
-]);
+const REAL_WORDS = new Set([...VOCABULARY_LIST.map((w) => w.word), ...COMMON_SHORT_WORDS]);
 
 interface MissingLetterGameProps {
   currentWord: WordItem;
