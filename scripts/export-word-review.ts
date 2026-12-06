@@ -11,6 +11,7 @@ import { VOCABULARY_LIST } from '../src/data/vocabulary.ts';
 import { GRADE1_DRAFT_WORDS } from '../src/data/grade1DraftWords.ts';
 import { GRADE2_DRAFT_WORDS } from '../src/data/grade2DraftWords.ts';
 import { GRADE3_DRAFT_WORDS } from '../src/data/grade3DraftWords.ts';
+import { GRADE4_DRAFT_WORDS } from '../src/data/grade4DraftWords.ts';
 import { PHONICS_STAGES } from '../src/data/phonics.ts';
 import type { Grade, WordItem } from '../src/types/index.ts';
 
@@ -21,6 +22,7 @@ const SHEETS: { grade: Grade; drafts: WordItem[]; english: string; arabic: strin
   { grade: 1, drafts: GRADE1_DRAFT_WORDS, english: 'Grade 1', arabic: 'الصف الأول' },
   { grade: 2, drafts: GRADE2_DRAFT_WORDS, english: 'Grade 2', arabic: 'الصف الثاني' },
   { grade: 3, drafts: GRADE3_DRAFT_WORDS, english: 'Grade 3', arabic: 'الصف الثالث' },
+  { grade: 4, drafts: GRADE4_DRAFT_WORDS, english: 'Grade 4', arabic: 'الصف الرابع' },
 ];
 
 const rows = (words: WordItem[], status: string) =>
