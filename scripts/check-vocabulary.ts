@@ -4,10 +4,12 @@
  * Run: npm run check:words   (Node 22.18+ runs this TypeScript file directly)
  *
  * Fails the build when a word is missing its Arabic meaning, an id repeats,
- * a sentence has no blank, or a word's sounds do not match its phonics stage.
+ * a sentence has no blank, a word's sounds do not match its phonics stage, a misspelling is a
+ * real word, two picture-game words share a picture, or a stage has too few picture-game words.
  */
 import { VOCABULARY_LIST, CATEGORIES } from '../src/data/vocabulary.ts';
-import { PHONICS_STAGES, GRAPHEME_STAGE, joinGraphemes, stageIndex } from '../src/data/phonics.ts';
+import { PHONICS_STAGES, GRAPHEME_STAGE, isWordOpen, joinGraphemes, stageIndex } from '../src/data/phonics.ts';
+import { COMMON_SHORT_WORDS } from '../src/data/commonWords.ts';
 import { GRADE1_DRAFT_WORDS } from '../src/data/grade1DraftWords.ts';
 import { GRADE2_DRAFT_WORDS } from '../src/data/grade2DraftWords.ts';
 import { GRADE3_DRAFT_WORDS } from '../src/data/grade3DraftWords.ts';
@@ -34,8 +36,35 @@ const BLOCKED_WORDS = new Set(['pig', 'pork', 'ham', 'bacon', 'wine', 'beer']);
 const ARABIC_LETTER = /[ء-ي]/;
 const TASHKEEL = /[ً-ْ]/;
 
+/** Games where the child names the picture: the picture must say the word and only that word. */
+const PICTURE_GAMES: GameMode[] = ['picture-word', 'memory-match'];
+const isPictureWord = (w: WordItem) => w.compatibleGames.some((g) => PICTURE_GAMES.includes(g));
+/** Memory Match deals this many pairs, so a stage needs this many picture words. */
+const MEMORY_MATCH_PAIRS = 4;
+
+/** Spellings that are real words: a misspelling must not be one of them. */
+const REAL_WORDS = new Set([...WORD_LISTS.flatMap((l) => l.words.map((w) => w.word)), ...COMMON_SHORT_WORDS]);
+
+/**
+ * Problems found when these checks were added, waiting for a decision with the teachers.
+ * They are reported as warnings, not errors; any new problem of the same kind fails the build.
+ * Remove an entry once it is fixed.
+ */
+const KNOWN_REAL_WORD_MISSPELLINGS = new Set([
+  'bed:bad', 'rug:rag', 'pen:pan', 'pen:pin', 'bag:beg', 'bag:bug', 'dad:bad', 'red:rid', 'boat:boot',
+  'cup:cap', 'bat:bet', 'pan:pen', 'map:mop', 'top:tap', 'kite:kit', 'aunt:ant', 'tap:tab',
+]);
+const KNOWN_SHARED_PICTURES = new Set([
+  // Both words are in the app.
+  '🧥', '🐶', '🐱', '🍳', '🚲', '👩', '👨', '🛌',
+  // A draft word shares the picture of a word in the app (or of another draft).
+  '💡', '🌊', '👦', '👧', '🌸', '🏃', '🍽️', '🦵', '🐑', '🧊',
+]);
+
 const errors: string[] = [];
+const warnings: string[] = [];
 const fail = (where: string, message: string) => errors.push(`${where}: ${message}`);
+const warn = (where: string, message: string) => warnings.push(`${where}: ${message}`);
 
 // ---------- Phonics stages ----------
 const stageIds = new Set<string>();
@@ -91,6 +120,10 @@ for (const { name, words, draft } of WORD_LISTS) for (const item of words) {
   if (item.commonMisspellings.length === 0) fail(where, 'add at least one common misspelling');
   for (const m of item.commonMisspellings) {
     if (m.toLowerCase() === item.word) fail(where, `misspelling "${m}" is the correct spelling`);
+    else if (REAL_WORDS.has(m.toLowerCase())) {
+      const report = KNOWN_REAL_WORD_MISSPELLINGS.has(`${item.id}:${m}`) ? warn : fail;
+      report(where, `misspelling "${m}" is a real word; use a non-word`);
+    }
   }
 
   if (item.compatibleGames.length === 0) fail(where, 'compatibleGames is empty');
@@ -129,8 +162,34 @@ for (const { name, words, draft } of WORD_LISTS) for (const item of words) {
   }
 }
 
+// ---------- Pictures ----------
+// Two picture-game words with the same picture (milk and glass were both 🥛) give a child two
+// right answers, and two identical cards in Memory Match. Words spelled the same may share one.
+const pictureOwner = new Map<string, WordItem>();
+for (const { words } of WORD_LISTS) for (const item of words.filter(isPictureWord)) {
+  const owner = pictureOwner.get(item.iconEmoji);
+  if (owner && owner.word !== item.word) {
+    const report = KNOWN_SHARED_PICTURES.has(item.iconEmoji) ? warn : fail;
+    report(`word "${item.id}"`, `picture ${item.iconEmoji} is also "${owner.id}"'s; take one of them out of the picture games`);
+  } else if (!owner) pictureOwner.set(item.iconEmoji, item);
+}
+
+// Memory Match needs enough taught picture words at every stage that has enough words at all.
+for (const stage of PHONICS_STAGES) {
+  const open = VOCABULARY_LIST.filter((w) => isWordOpen(w, stage.id));
+  if (open.length < MEMORY_MATCH_PAIRS) continue;
+  const pictures = open.filter((w) => w.compatibleGames.includes('memory-match')).length;
+  if (pictures < MEMORY_MATCH_PAIRS) {
+    fail(`stage ${stage.id}`, `only ${pictures} Memory Match words are open; it needs ${MEMORY_MATCH_PAIRS}`);
+  }
+}
+
 // ---------- Report ----------
 const tagged = VOCABULARY_LIST.filter((w) => w.stage).length;
+if (warnings.length > 0) {
+  console.warn(`${warnings.length} known problem(s) to fix with the teachers:`);
+  for (const w of warnings) console.warn(`  - ${w}`);
+}
 if (errors.length > 0) {
   console.error(`Vocabulary check failed with ${errors.length} problem(s):`);
   for (const e of errors) console.error(`  - ${e}`);
