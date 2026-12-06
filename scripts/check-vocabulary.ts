@@ -1,0 +1,124 @@
+/// <reference types="node" />
+/**
+ * Checks the word list and the phonics stages before every build.
+ * Run: npm run check:words   (Node 22.18+ runs this TypeScript file directly)
+ *
+ * Fails the build when a word is missing its Arabic meaning, an id repeats,
+ * a sentence has no blank, or a word's sounds do not match its phonics stage.
+ */
+import { VOCABULARY_LIST, CATEGORIES } from '../src/data/vocabulary.ts';
+import { PHONICS_STAGES, GRAPHEME_STAGE, joinGraphemes, stageIndex } from '../src/data/phonics.ts';
+import type { GameMode } from '../src/types/index.ts';
+
+const GAME_MODES: GameMode[] = [
+  'picture-word', 'listen-write', 'missing-letter', 'unscramble', 'choose-word', 'spelling-mistake',
+  'memory-match', 'complete-sentence', 'word-builder', 'odd-one-out', 'sentence-scramble', 'word-sprint',
+];
+
+/** Words that must never appear in the app (not appropriate for Omani classrooms). */
+const BLOCKED_WORDS = new Set(['pig', 'pork', 'ham', 'bacon', 'wine', 'beer']);
+
+const ARABIC_LETTER = /[ء-ي]/;
+const TASHKEEL = /[ً-ْ]/;
+
+const errors: string[] = [];
+const fail = (where: string, message: string) => errors.push(`${where}: ${message}`);
+
+// ---------- Phonics stages ----------
+const stageIds = new Set<string>();
+const firstStageOf = new Map<string, string>();
+let previous = { grade: 0, semester: 0 };
+for (const stage of PHONICS_STAGES) {
+  const where = `stage ${stage.id}`;
+  if (stageIds.has(stage.id)) fail(where, 'id is used twice');
+  stageIds.add(stage.id);
+  if (stage.grade * 10 + stage.semester < previous.grade * 10 + previous.semester) {
+    fail(where, 'comes after a later grade or semester; keep stages in teaching order');
+  }
+  previous = stage;
+  for (const g of stage.graphemes) {
+    const earlier = firstStageOf.get(g);
+    if (earlier) fail(where, `grapheme "${g}" is already taught at ${earlier}`);
+    else firstStageOf.set(g, stage.id);
+  }
+}
+
+// ---------- Words ----------
+const categoryIds = new Set(CATEGORIES.map((c) => c.id));
+const wordIds = new Set<string>();
+
+for (const item of VOCABULARY_LIST) {
+  const where = `word "${item.id}"`;
+
+  if (wordIds.has(item.id)) fail(where, 'id is used twice');
+  wordIds.add(item.id);
+
+  if (!/^[a-z]+$/.test(item.word)) fail(where, `word "${item.word}" should be lowercase letters only`);
+  if (BLOCKED_WORDS.has(item.word)) fail(where, 'this word is not allowed in the app');
+  if (!categoryIds.has(item.category)) fail(where, `unknown category "${item.category}"`);
+  if (![1, 2, 3, 4].includes(item.difficulty)) fail(where, `difficulty must be 1-4, not ${item.difficulty}`);
+
+  const ar = item.arabicMeaning?.trim();
+  if (!ar) fail(where, 'missing Arabic meaning');
+  else if (!ARABIC_LETTER.test(ar)) fail(where, `Arabic meaning "${ar}" has no Arabic letters`);
+  else if (!TASHKEEL.test(ar)) fail(where, `Arabic meaning "${ar}" needs tashkeel`);
+
+  const blanks = item.sentenceBlank.split('_____').length - 1;
+  if (blanks !== 1) fail(where, `sentenceBlank must contain "_____" once (found ${blanks})`);
+  if (!item.sampleSentence.toLowerCase().includes(item.word)) {
+    fail(where, 'sampleSentence does not contain the word');
+  }
+
+  if (item.commonMisspellings.length === 0) fail(where, 'add at least one common misspelling');
+  for (const m of item.commonMisspellings) {
+    if (m.toLowerCase() === item.word) fail(where, `misspelling "${m}" is the correct spelling`);
+  }
+
+  if (item.compatibleGames.length === 0) fail(where, 'compatibleGames is empty');
+  for (const mode of item.compatibleGames) {
+    if (!GAME_MODES.includes(mode)) fail(where, `unknown game "${mode}"`);
+  }
+  if (!item.iconEmoji.trim()) fail(where, 'missing iconEmoji');
+
+  // Phonics fields are optional while words are being tagged, but must agree when present.
+  const hasPhonics = item.graphemes || item.stage || item.pattern || item.tricky;
+  if (!hasPhonics) continue;
+
+  if (!item.stage) fail(where, 'has phonics fields but no stage');
+  else if (stageIndex(item.stage) < 0) fail(where, `unknown stage "${item.stage}"`);
+
+  if (!item.graphemes?.length) {
+    fail(where, 'has phonics fields but no graphemes');
+    continue;
+  }
+  const joined = joinGraphemes(item.graphemes);
+  if (joined !== item.word) {
+    fail(where, `graphemes [${item.graphemes.join(', ')}] spell "${joined}", not "${item.word}"`);
+  }
+  if (item.pattern && !item.graphemes.includes(item.pattern)) {
+    fail(where, `pattern "${item.pattern}" is not one of its graphemes`);
+  }
+  if (!item.tricky && item.stage) {
+    const wordStage = stageIndex(item.stage);
+    for (const g of item.graphemes) {
+      const taughtAt = GRAPHEME_STAGE.get(g);
+      if (!taughtAt) fail(where, `grapheme "${g}" is not taught at any stage`);
+      else if (stageIndex(taughtAt) > wordStage) {
+        fail(where, `uses "${g}" (taught at ${taughtAt}) before its stage ${item.stage}`);
+      }
+    }
+  }
+}
+
+// ---------- Report ----------
+const tagged = VOCABULARY_LIST.filter((w) => w.stage).length;
+if (errors.length > 0) {
+  console.error(`Vocabulary check failed with ${errors.length} problem(s):`);
+  for (const e of errors) console.error(`  - ${e}`);
+  process.exitCode = 1;
+} else {
+  console.log(
+    `Vocabulary check passed: ${VOCABULARY_LIST.length} words (${tagged} tagged with a phonics stage), ` +
+      `${PHONICS_STAGES.length} phonics stages.`
+  );
+}

@@ -43,17 +43,21 @@ Git Bash, so run npm from **PowerShell**.
 npm install
 npm run dev      # http://localhost:3000
 npm run lint     # tsc --noEmit (type-check only, there is no ESLint)
-npm run build    # static site in dist/
+npm run check:words  # check the word list and phonics stages
+npm run build    # runs check:words, then builds the static site in dist/
 npm run preview  # serve dist/
 ```
 
-There are no automated tests yet. Check a change by running `lint`, `build`, and playing the
-affected game in the browser.
+There are no automated tests yet. Check a change by running `lint`, `build` (which fails if
+`scripts/check-vocabulary.ts` finds a problem in the words), and playing the affected game in
+the browser.
 
 ## Layout
 
 - `src/data/vocabulary.ts`: **all words** (`VOCABULARY_LIST`, 146 words), the 11 themes
   (`CATEGORIES`) and the 4 levels (`LEVEL_DESCRIPTIONS`).
+- `src/data/phonics.ts`: `PHONICS_STAGES`, the order sounds are taught from Grade 1 to Grade 4,
+  and helpers (`joinGraphemes`, `isWordOpen`). Progression is by sound first, theme second.
 - `src/types/index.ts`: `WordItem`, `WordCategory`, `GameMode` (12 games), `AppSettings`,
   `UserProgress`, `ScreenType`.
 - `src/components/games/`: one component per game mode.
@@ -70,6 +74,12 @@ a child-friendly `definition` and `sampleSentence` for Grades 1–4, a `sentence
 `_____` in place of the word, an `arabicMeaning` **with diacritics (tashkeel)**, realistic
 `commonMisspellings`, `compatibleGames`, `iconEmoji` and `themeColor`. Keep words concrete,
 picturable and culturally appropriate for Omani classrooms.
+
+Phonics fields (optional while words are being tagged): `graphemes` (the word split into sounds;
+a split digraph is one item, cake = `['c', 'a-e', 'k']`), `stage` (a `PHONICS_STAGES` id),
+`pattern` (the sound it practises) and `tricky` (a sight word). A word may only use sounds taught
+at or before its stage, unless it is `tricky`. Write our own words: never copy word lists, unit
+titles or pictures from the Ministry's Pearson textbooks.
 
 If you change the shape of stored progress or settings, bump the storage key version and
 migrate old data rather than losing children's progress.
