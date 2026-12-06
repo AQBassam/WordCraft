@@ -52,7 +52,7 @@ affected game in the browser.
 
 ## Layout
 
-- `src/data/vocabulary.ts`: **all words** (`VOCABULARY_LIST`, 147 words), the 11 themes
+- `src/data/vocabulary.ts`: **all words** (`VOCABULARY_LIST`, 146 words), the 11 themes
   (`CATEGORIES`) and the 4 levels (`LEVEL_DESCRIPTIONS`).
 - `src/types/index.ts`: `WordItem`, `WordCategory`, `GameMode` (12 games), `AppSettings`,
   `UserProgress`, `ScreenType`.
