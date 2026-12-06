@@ -4,6 +4,8 @@ import { Volume2, Sparkles, Check, HelpCircle } from 'lucide-react';
 import { speechService } from '../../services/speechService';
 import { soundService } from '../../services/soundService';
 import { VOCABULARY_LIST, CATEGORIES } from '../../data/vocabulary';
+import { wordPoolService } from '../../services/wordPoolService';
+import { pickOddOneOutGroup } from '../../utils/oddOneOut';
 import { FeedbackBanner } from '../FeedbackBanner';
 
 interface OddOneOutGameProps {
@@ -33,20 +35,17 @@ export const OddOneOutGame: React.FC<OddOneOutGameProps> = ({
   const [reason, setReason] = useState('');
 
   useEffect(() => {
-    // Strategy: 3 words of category A, 1 word of category B (the odd one)
+    // 3 words of the current word's topic and 1 from a clearly different topic (the odd one),
+    // taken from the words the class has been taught when there are enough.
     const baseCategory = currentWord.category;
-    const sameCatWords = VOCABULARY_LIST.filter(
-      (w) => w.category === baseCategory && w.id !== currentWord.id
+    const { same, odd: oddItem } = pickOddOneOutGroup(
+      currentWord,
+      wordPoolService.openWords(),
+      VOCABULARY_LIST
     );
-    const chosenSame = [...sameCatWords].sort(() => 0.5 - Math.random()).slice(0, 2);
-
-    // Pick 1 word from a completely different category
-    const diffCatWords = VOCABULARY_LIST.filter((w) => w.category !== baseCategory);
-    const oddItem = [...diffCatWords].sort(() => 0.5 - Math.random())[0];
 
     const groupWords: ItemOption[] = [
-      { item: currentWord, isOdd: false },
-      ...chosenSame.map((w) => ({ item: w, isOdd: false })),
+      ...same.map((w) => ({ item: w, isOdd: false })),
       { item: oddItem, isOdd: true },
     ];
 
