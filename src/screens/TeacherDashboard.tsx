@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { UserProgress, WordItem } from '../types';
+import { AppSettings, UserProgress, WordItem } from '../types';
 import { VOCABULARY_LIST, LEVEL_DESCRIPTIONS } from '../data/vocabulary';
+import { PhonicsStagePicker } from '../components/PhonicsStagePicker';
 import {
   GraduationCap,
   TrendingUp,
@@ -19,10 +20,17 @@ import { soundService } from '../services/soundService';
 
 interface TeacherDashboardProps {
   progress: UserProgress;
+  settings: AppSettings;
+  onUpdateSettings: (settings: AppSettings) => void;
   onBack: () => void;
 }
 
-export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ progress, onBack }) => {
+export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
+  progress,
+  settings,
+  onUpdateSettings,
+  onBack,
+}) => {
   const [copySuccess, setCopySuccess] = useState(false);
 
   // Compute analytics
@@ -107,6 +115,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ progress, on
           </button>
         </div>
       </div>
+
+      {/* Teacher control: which sounds the class has been taught */}
+      <PhonicsStagePicker settings={settings} onUpdateSettings={onUpdateSettings} />
 
       {/* KPI Overview Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
