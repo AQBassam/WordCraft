@@ -42,15 +42,12 @@ export const MemoryMatchGame: React.FC<MemoryMatchGameProps> = ({
 
   const startNewGame = () => {
     // Select 4 words (currentWord + 3 related words)
-    // Extra pairs come from words the class has been taught (all words if fewer than 4 are open).
-    const pool = wordPoolService.pool(4).filter(
-      (w) =>
-        w.id !== currentWord.id &&
-        // Only words whose picture clearly shows them
-        w.compatibleGames.includes('memory-match') &&
-        (w.category === currentWord.category || w.difficulty === currentWord.difficulty)
-    );
-    const chosenExtras = [...pool].sort(() => 0.5 - Math.random()).slice(0, 3);
+    // Extra pairs: taught words first, only words whose picture clearly shows them,
+    // same topic or level preferred. Always 3 extras, so the board always has 4 pairs.
+    const chosenExtras = wordPoolService.extraWords(currentWord, 3, {
+      fits: (w) => w.compatibleGames.includes('memory-match'),
+      prefer: (w) => w.category === currentWord.category || w.difficulty === currentWord.difficulty,
+    });
     const gameWords = [currentWord, ...chosenExtras];
     setTotalPairs(gameWords.length);
 

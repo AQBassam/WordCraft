@@ -3,7 +3,7 @@ import { WordItem } from '../../types';
 import { Volume2, Check } from 'lucide-react';
 import { speechService } from '../../services/speechService';
 import { soundService } from '../../services/soundService';
-import { VOCABULARY_LIST } from '../../data/vocabulary';
+import { wordPoolService } from '../../services/wordPoolService';
 import { FeedbackBanner } from '../FeedbackBanner';
 
 interface CompleteSentenceGameProps {
@@ -27,11 +27,10 @@ export const CompleteSentenceGame: React.FC<CompleteSentenceGameProps> = ({
   const [feedbackMsg, setFeedbackMsg] = useState('');
 
   useEffect(() => {
-    // Generate 3 plausible distractors of similar word class/category
-    const otherWords = VOCABULARY_LIST.filter(
-      (w) => w.id !== currentWord.id && (w.category === currentWord.category || w.difficulty === currentWord.difficulty)
-    );
-    const shuffledOthers = [...otherWords].sort(() => 0.5 - Math.random()).slice(0, 3);
+    // 3 other words: taught words first, same topic or level preferred
+    const shuffledOthers = wordPoolService.extraWords(currentWord, 3, {
+      prefer: (w) => w.category === currentWord.category || w.difficulty === currentWord.difficulty,
+    });
     const all = [currentWord.word, ...shuffledOthers.map((w) => w.word)].sort(() => 0.5 - Math.random());
 
     setOptions(all);
