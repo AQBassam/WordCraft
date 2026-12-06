@@ -11,6 +11,7 @@ import { PHONICS_STAGES, GRAPHEME_STAGE, joinGraphemes, stageIndex } from '../sr
 import { GRADE1_DRAFT_WORDS } from '../src/data/grade1DraftWords.ts';
 import { GRADE2_DRAFT_WORDS } from '../src/data/grade2DraftWords.ts';
 import { GRADE3_DRAFT_WORDS } from '../src/data/grade3DraftWords.ts';
+import { GRADE4_DRAFT_WORDS } from '../src/data/grade4DraftWords.ts';
 import type { GameMode, WordItem } from '../src/types/index.ts';
 
 /** Every word list the app has: words children see, and drafts waiting for teacher review. */
@@ -19,6 +20,7 @@ const WORD_LISTS: { name: string; words: WordItem[]; draft: boolean }[] = [
   { name: 'grade 1 draft', words: GRADE1_DRAFT_WORDS, draft: true },
   { name: 'grade 2 draft', words: GRADE2_DRAFT_WORDS, draft: true },
   { name: 'grade 3 draft', words: GRADE3_DRAFT_WORDS, draft: true },
+  { name: 'grade 4 draft', words: GRADE4_DRAFT_WORDS, draft: true },
 ];
 
 const GAME_MODES: GameMode[] = [
@@ -136,6 +138,6 @@ if (errors.length > 0) {
 } else {
   console.log(
     `Vocabulary check passed: ${VOCABULARY_LIST.length} words (${tagged} tagged with a phonics stage), ` +
-      `${GRADE1_DRAFT_WORDS.length} + ${GRADE2_DRAFT_WORDS.length} + ${GRADE3_DRAFT_WORDS.length} draft words (Grades 1-3), ${PHONICS_STAGES.length} phonics stages.`
+      `${GRADE1_DRAFT_WORDS.length} + ${GRADE2_DRAFT_WORDS.length} + ${GRADE3_DRAFT_WORDS.length} + ${GRADE4_DRAFT_WORDS.length} draft words (Grades 1-4), ${PHONICS_STAGES.length} phonics stages.`
   );
 }
