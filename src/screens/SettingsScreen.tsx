@@ -240,7 +240,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             <div className="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
               <div>
                 <span className="font-bold text-sm text-slate-800 block">Arabic Meaning Clues (مساعد المعنى)</span>
-                <span className="text-xs text-slate-500">Displays subtle meaning hints for ESL young learners</span>
+                <span className="text-xs text-slate-500">Shows the Arabic meaning of the word after each answer</span>
               </div>
               <button
                 onClick={() => handleToggle('showArabicTranslation')}

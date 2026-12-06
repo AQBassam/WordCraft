@@ -36,10 +36,10 @@ Semester 1. New sounds: (no new sounds). Sight words: pretty, clothes.
 | 🐻 | **bear** | دُبّ | The brown bear climbed the hillside to pick berries. | in the app / في التطبيق | |
 | 🥣 | **soup** | حَسَاء | Grandma made warm chicken soup on this chilly day. | in the app / في التطبيق | |
 | 🚪 | **door** | بَاب | Please knock gently on the door before walking in. | in the app / في التطبيق | |
-| ❄️ | **snow** | ثَلْج | We built a cheerful snowman when the snow fell. | in the app / في التطبيق | |
+| ❄️ | **snow** | ثَلْج | In some cold countries, snow covers the mountains in winter. | in the app / في التطبيق | |
 | 👟 | **shoe** | حِذَاء | She tied the white laces of her new running shoe. | in the app / في التطبيق | |
 | 🍕 | **pizza** | بِيتْزَا | We shared a cheesy slice of warm vegetable pizza. | in the app / في التطبيق | |
-| 🧤 | **glove** | قُفَّاز | Slip on each fleece glove before rolling the cold snowball. | in the app / في التطبيق | |
+| 🧤 | **glove** | قُفَّاز | I wear a glove to keep my hand safe in the garden. | in the app / في التطبيق | |
 
 ## g4-s2-1: Silent letters wr, kn, mb, gn
 

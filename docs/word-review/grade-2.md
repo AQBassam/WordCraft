@@ -22,7 +22,7 @@ Semester 1. New sounds: ai, ee, igh, oa. Sight words: said, have, like, so, do.
 | 🦷 | **teeth** | أَسْنَان | Brush your clean teeth twice a day with minty toothpaste. | in the app / في التطبيق | |
 | ⛵ | **boat** | قَارِب | We rowed a wooden boat across the peaceful blue lake. | in the app / في التطبيق | |
 | 🚂 | **train** | قِطَار | The passenger train blew its loud whistle at the station. | in the app / في التطبيق | |
-| 🧥 | **coat** | مِعْطَف | Button up your thick winter coat when the north wind blows. | in the app / في التطبيق | |
+| 🧥 | **coat** | مِعْطَف | I wear my coat on cold winter mornings. | in the app / في التطبيق | |
 | 🐑 | **sheep** | خَرُوف | The fluffy white sheep nibbled on fresh green clover. | in the app / في التطبيق | |
 
 ## g2-s1-2: oo, ar, or, ur
@@ -41,7 +41,7 @@ Semester 1. New sounds: oo, ar, or, ur. Sight words: some, come.
 | 🥾 | **boot** | جَزْمَة | I stamped my yellow rain boot right into the puddle. | in the app / في التطبيق | |
 | 🥄 | **spoon** | مِلْعَقَة | Use a silver spoon to eat your hot bowl of cereal. | in the app / في التطبيق | |
 | 🍴 | **fork** | شَوْكَة | Use your salad fork to enjoy your crisp leafy greens. | in the app / في التطبيق | |
-| 🧣 | **scarf** | وِشَاح | Wrap your woolen scarf snug around your neck before the snow. | in the app / في التطبيق | |
+| 🧣 | **scarf** | وِشَاح | I wear a warm scarf on the mountain in winter. | in the app / في التطبيق | |
 
 ## g2-s1-3: ow, oi, ear, air, er
 

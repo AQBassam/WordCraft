@@ -3,6 +3,7 @@ import { Volume2, Lightbulb, ArrowRight, RotateCcw } from 'lucide-react';
 import { WordItem } from '../types';
 import { speechService } from '../services/speechService';
 import { soundService } from '../services/soundService';
+import { settingsService } from '../services/settingsService';
 
 interface FeedbackBannerProps {
   status: 'idle' | 'correct' | 'try-again';
@@ -28,6 +29,9 @@ export const FeedbackBanner: React.FC<FeedbackBannerProps> = ({
   if (status === 'idle' && !hintContent) {
     return null;
   }
+
+  // On by default; a teacher or parent can turn it off in Settings.
+  const showArabic = settingsService.getSettings().showArabicTranslation !== false;
 
   const handleSpeak = () => {
     soundService.playTap();
@@ -58,12 +62,16 @@ export const FeedbackBanner: React.FC<FeedbackBannerProps> = ({
                   {targetWord.word}
                 </span>{' '}
                 {targetWord.phoneticGuide && <span className="opacity-80">({targetWord.phoneticGuide})</span>}
-                {targetWord.arabicMeaning && (
-                  <span lang="ar" dir="rtl" className="ml-1.5 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 font-medium text-xs">
-                    {targetWord.arabicMeaning}
-                  </span>
-                )}
               </p>
+              {showArabic && targetWord.arabicMeaning && (
+                <p
+                  lang="ar"
+                  dir="rtl"
+                  className="mt-1.5 inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-950 font-bold text-lg sm:text-xl"
+                >
+                  {targetWord.arabicMeaning}
+                </p>
+              )}
             </div>
           </div>
 

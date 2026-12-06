@@ -51,9 +51,9 @@ Semester 2. New sounds: le, bb, dd, mm, nn, pp, rr, tt. Sight words: again, half
 | 🍽️ | **dishes** | صُحُون | I help my mother wash the dishes. | 🆕 new, needs review / جديدة | |
 | 🐢 | **turtle** | سُلَحْفَاة | The friendly turtle walks slowly along the sandy bank. | in the app / في التطبيق | |
 | 🍎 | **apple** | تُفَّاحَة | She packed a crunchy red apple into her lunchbox. | in the app / في التطبيق | |
-| 🪵 | **table** | طَاوِلَة | We gathered around the dining table for family board games. | in the app / في التطبيق | |
+| 🏠 | **table** | طَاوِلَة | We gathered around the dining table for family board games. | in the app / في التطبيق | |
 | 🟣 | **purple** | بَنَفْسَجِيّ | The sweet juicy grapes were a deep purple color. | in the app / في التطبيق | |
-| 👨 | **uncle** | عَمّ / خَال | Uncle David built a birdhouse with us in the garage. | in the app / في التطبيق | |
+| 👨 | **uncle** | عَمّ / خَال | My uncle Salim took us fishing on his boat. | in the app / في التطبيق | |
 
 ## g3-s2-2: Two-syllable words
 
@@ -85,7 +85,7 @@ Semester 2. New sounds: (no new sounds). Sight words: eye, because.
 | 🕷️ | **spider** | عَنْكَبُوت | A tiny garden spider spun a geometric web in the hedge. | in the app / في التطبيق | |
 | 🍅 | **tomato** | طَمَاطِم | We picked a ripe red tomato straight off the garden vine. | in the app / في التطبيق | |
 | 🌈 | **rainbow** | قَوْسُ قُزَح | A brilliant rainbow curved across the sky after the shower. | in the app / في التطبيق | |
-| 🧹 | **eraser** | مِمْحَاة | Use your pink eraser to gently fix any spelling slip. | in the app / في التطبيق | |
+| 📝 | **eraser** | مِمْحَاة | Use your pink eraser to gently fix any spelling slip. | in the app / في التطبيق | |
 | 🛌 | **pillow** | وِسَادَة | She fluffed her soft feather pillow and drifted off to sleep. | in the app / في التطبيق | |
 | 🪞 | **mirror** | مِرْآة | Look in the mirror to make sure your hair is neatly brushed. | in the app / في التطبيق | |
 
