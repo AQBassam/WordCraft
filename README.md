@@ -10,7 +10,7 @@ meaning of every word. Made for classrooms and homes in Oman and the Arab world.
 - **12 game modes:** Picture → Word, Listen → Write, Missing Letter, Unscramble, Choose the
   Correct Word, Find the Spelling Mistake, Picture–Word Memory, Complete the Sentence, Phonics
   Word Builder, Odd-One-Out, Sentence Builder and Word Sprint Race.
-- **147 words in 11 everyday themes** (animals, home, food, school, nature and more), each with
+- **146 words in 11 everyday themes** (animals, home, food, school, nature and more), each with
   a phonetic guide, a child-friendly definition, an Arabic meaning, a sample sentence and the
   misspellings children commonly make.
 - **Levels and progress:** words move from new to mastered, weak words come back for practice,
@@ -67,7 +67,7 @@ License (via [Fontsource](https://fontsource.org)).
 والعالم العربي.
 
 - **12 لعبة** تتنوّع بين الصورة والكلمة، والاستماع والكتابة، والحرف الناقص، وترتيب الحروف، وإكمال الجملة، وغيرها.
-- **147 كلمة في 11 موضوعًا** من الحياة اليومية، لكل كلمة نطقها ومعناها بالعربية وجملة مثال والأخطاء الشائعة في تهجئتها.
+- **146 كلمة في 11 موضوعًا** من الحياة اليومية، لكل كلمة نطقها ومعناها بالعربية وجملة مثال والأخطاء الشائعة في تهجئتها.
 - **لوحة للمعلّم** تعرض الدقة والكلمات المتقنة والكلمات التي تحتاج تدريبًا، قابلة للطباعة.
 - **إعدادات وصول:** نطق الكلمات بسرعة قابلة للضبط، وتباين عالٍ، وخط مناسب لعُسر القراءة، ولوحة مفاتيح على الشاشة.
 

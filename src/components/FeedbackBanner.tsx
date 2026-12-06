@@ -59,7 +59,7 @@ export const FeedbackBanner: React.FC<FeedbackBannerProps> = ({
                 </span>{' '}
                 {targetWord.phoneticGuide && <span className="opacity-80">({targetWord.phoneticGuide})</span>}
                 {targetWord.arabicMeaning && (
-                  <span className="ml-1.5 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 font-medium text-xs">
+                  <span lang="ar" dir="rtl" className="ml-1.5 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 font-medium text-xs">
                     {targetWord.arabicMeaning}
                   </span>
                 )}
