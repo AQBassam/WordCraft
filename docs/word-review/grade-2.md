@@ -55,6 +55,7 @@ Semester 1. New sounds: ow, oi, ear, air, er. Sight words: were, there, one, lit
 | 🐮 | **cow** | بَقَرَة | The spotted cow gave us sweet milk today. | in the app / في التطبيق | |
 | 🪑 | **chair** | كُرْسِيّ | Pull up a wooden chair to join us around the dinner table. | in the app / في التطبيق | |
 | 👧 | **sister** | أُخْت | My older sister helped me tie my shoelaces. | in the app / في التطبيق | |
+| 🌺 | **flower** | زَهْرَة | A busy honeybee visited each red flower in bloom. | in the app / في التطبيق | |
 | 🌊 | **river** | نَهْر | Small silver fish swam downstream in the clean river. | in the app / في التطبيق | |
 | 👂 | **ear** | أُذُن | I put my ear close to hear the ocean in the seashell. | in the app / في التطبيق | |
 | 🪙 | **coin** | عُمْلَةٌ مَعْدِنِيَّة | I dropped a shiny silver coin into my piggy bank. | in the app / في التطبيق | |
@@ -127,4 +128,4 @@ Semester 2. New sounds: wh, ph, ew, oe, au. Sight words: water, where, who.
 | ⚪ | **white** | أَبْيَض | Fluffy white clouds floated across the sunny sky. | in the app / في التطبيق | |
 | 💧 | **water** | مَاء | Drink lots of cool water when running under the sun. | in the app / في التطبيق | |
 
-Total: 70 words, of which 28 are new drafts.
+Total: 71 words, of which 28 are new drafts.

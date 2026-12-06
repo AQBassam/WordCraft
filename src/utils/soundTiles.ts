@@ -39,6 +39,9 @@ const CONFUSABLE: Record<string, string[]> = {
   ir: ['ur', 'er'], oi: ['oy', 'o'], oy: ['oi', 'y'], ear: ['eer', 'er'], air: ['are', 'ear'],
   are: ['air', 'ar'], ure: ['ur', 'er'], wh: ['w', 'h'], ph: ['f', 'p'], tch: ['ch', 'sh'],
   dge: ['ge', 'j'], le: ['el', 'l'], wr: ['r', 'w'], kn: ['n', 'k'], mb: ['m', 'b'],
+  bb: ['b', 'dd'], dd: ['d', 'bb'], mm: ['m', 'nn'], nn: ['n', 'mm'], pp: ['p', 'bb'],
+  rr: ['r', 'll'], tt: ['t', 'dd'], eigh: ['ay', 'igh'], ei: ['ee', 'ie'], ey: ['ee', 'y'],
+  gn: ['n', 'g'],
 };
 
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz'.split('');

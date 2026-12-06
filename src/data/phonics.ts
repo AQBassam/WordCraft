@@ -43,7 +43,7 @@ export const PHONICS_STAGES: PhonicsStage[] = [
   // ---------- Grade 3: longer words ----------
   { id: 'g3-s1-1', grade: 3, semester: 1, label: 'ure, are, tch', example: 'picture, watch', graphemes: ['ure', 'are', 'tch'], trickyWords: ['friend', 'school'] },
   { id: 'g3-s1-2', grade: 3, semester: 1, label: 'Three consonants together', example: 'string, spring', graphemes: [], trickyWords: ['once', 'any', 'many'] },
-  { id: 'g3-s2-1', grade: 3, semester: 2, label: 'Word endings -s, -es, -ed, -ing, -le', example: 'jumping, apple', graphemes: ['le'], trickyWords: ['again', 'half'] },
+  { id: 'g3-s2-1', grade: 3, semester: 2, label: 'Word endings -s, -es, -ed, -ing, -le, double letters', example: 'swimming, apple', graphemes: ['le', 'bb', 'dd', 'mm', 'nn', 'pp', 'rr', 'tt'], trickyWords: ['again', 'half'] },
   { id: 'g3-s2-2', grade: 3, semester: 2, label: 'Two-syllable words', example: 'garden, rabbit', graphemes: [], trickyWords: ['eye', 'because'] },
 
   // ---------- Grade 4: alternative spellings and silent letters ----------
