@@ -4,6 +4,7 @@ import { Volume2, RotateCcw, Check } from 'lucide-react';
 import { speechService } from '../../services/speechService';
 import { soundService } from '../../services/soundService';
 import { FeedbackBanner } from '../FeedbackBanner';
+import { wordTiles } from '../../utils/soundTiles';
 
 interface LetterTile {
   id: string;
@@ -31,8 +32,8 @@ export const UnscrambleGame: React.FC<UnscrambleGameProps> = ({
   const [feedbackMsg, setFeedbackMsg] = useState('');
 
   useEffect(() => {
-    // Generate tiles from word
-    const rawChars = currentWord.word.split('');
+    // Generate tiles from the word's sounds (sh, ai ... stay together), or letters if untagged
+    const rawChars = wordTiles(currentWord);
     const tiles: LetterTile[] = rawChars.map((char, idx) => ({
       id: `${char}-${idx}-${Math.random()}`,
       char,
@@ -45,7 +46,7 @@ export const UnscrambleGame: React.FC<UnscrambleGameProps> = ({
     }
 
     setAvailableTiles(shuffled);
-    setPlacedTiles(new Array(currentWord.word.length).fill(null));
+    setPlacedTiles(new Array(rawChars.length).fill(null));
     setStatus('idle');
     setFeedbackMsg('');
   }, [currentWord]);
@@ -71,7 +72,7 @@ export const UnscrambleGame: React.FC<UnscrambleGameProps> = ({
     setAvailableTiles((prev) => prev.filter((t) => t.id !== tile.id));
 
     // Check if slots are completely filled
-    if (firstEmptyIndex === currentWord.word.length - 1) {
+    if (newPlaced.every((t) => t !== null)) {
       const spelledWord = newPlaced.map((t) => t?.char || '').join('').toLowerCase();
       if (spelledWord === currentWord.word.toLowerCase()) {
         soundService.playCorrect();
@@ -106,7 +107,7 @@ export const UnscrambleGame: React.FC<UnscrambleGameProps> = ({
     // Move all placed tiles back
     const all = [...availableTiles, ...placedTiles.filter((t): t is LetterTile => t !== null)];
     setAvailableTiles(all.sort(() => 0.5 - Math.random()));
-    setPlacedTiles(new Array(currentWord.word.length).fill(null));
+    setPlacedTiles(new Array(wordTiles(currentWord).length).fill(null));
     setStatus('idle');
   };
 
@@ -130,7 +131,7 @@ export const UnscrambleGame: React.FC<UnscrambleGameProps> = ({
         </div>
 
         <p className="text-slate-600 text-sm font-medium mt-2">
-          Tap the letter tiles below to build the word in order:
+          Tap the sound tiles below to build the word in order:
         </p>
 
         {/* Target Drop Slots */}
@@ -140,7 +141,7 @@ export const UnscrambleGame: React.FC<UnscrambleGameProps> = ({
               key={idx}
               onClick={() => handleTapPlaced(idx)}
               disabled={status === 'correct' || !tile}
-              className={`w-13 h-15 sm:w-16 sm:h-18 rounded-2xl border-3 flex items-center justify-center text-2xl sm:text-3xl font-extrabold font-mono shadow-sm transition-all ${
+              className={`min-w-13 h-15 sm:min-w-16 sm:h-18 px-2 rounded-2xl border-3 flex items-center justify-center text-2xl sm:text-3xl font-extrabold font-mono shadow-sm transition-all ${
                 tile
                   ? status === 'correct'
                     ? 'border-emerald-500 bg-emerald-100 text-emerald-900'
@@ -163,7 +164,7 @@ export const UnscrambleGame: React.FC<UnscrambleGameProps> = ({
               key={tile.id}
               onClick={() => handleTapAvailable(tile)}
               disabled={status === 'correct'}
-              className="w-13 h-14 sm:w-15 sm:h-16 rounded-2xl bg-amber-100 text-amber-950 border-2 border-amber-300 font-extrabold text-2xl flex items-center justify-center btn-tactile hover:bg-amber-200 active:scale-95 transition-all cursor-pointer"
+              className="min-w-13 h-14 sm:min-w-15 sm:h-16 px-2 rounded-2xl bg-amber-100 text-amber-950 border-2 border-amber-300 font-extrabold text-2xl flex items-center justify-center btn-tactile hover:bg-amber-200 active:scale-95 transition-all cursor-pointer"
             >
               {uppercaseKeyboard ? tile.char.toUpperCase() : tile.char.toLowerCase()}
             </button>

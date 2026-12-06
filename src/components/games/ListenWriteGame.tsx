@@ -6,6 +6,8 @@ import { soundService } from '../../services/soundService';
 import { validateSpelling, getProgressiveHint } from '../../utils/spellingValidation';
 import { FeedbackBanner } from '../FeedbackBanner';
 import { OnScreenKeyboard } from '../OnScreenKeyboard';
+import { SoundTileAnswer } from '../SoundTileAnswer';
+import { wordTiles } from '../../utils/soundTiles';
 
 interface ListenWriteGameProps {
   currentWord: WordItem;
@@ -14,6 +16,8 @@ interface ListenWriteGameProps {
   onNextWord: () => void;
   showKeyboard: boolean;
   uppercaseKeyboard: boolean;
+  /** Grades 1-2: build the word from sound tiles instead of typing. */
+  useSoundTiles?: boolean;
 }
 
 export const ListenWriteGame: React.FC<ListenWriteGameProps> = ({
@@ -23,6 +27,7 @@ export const ListenWriteGame: React.FC<ListenWriteGameProps> = ({
   onNextWord,
   showKeyboard,
   uppercaseKeyboard,
+  useSoundTiles = false,
 }) => {
   const [input, setInput] = useState('');
   const [status, setStatus] = useState<'idle' | 'correct' | 'try-again'>('idle');
@@ -30,6 +35,7 @@ export const ListenWriteGame: React.FC<ListenWriteGameProps> = ({
   const [hintLevel, setHintLevel] = useState(0);
   const [hintContent, setHintContent] = useState<{ title: string; hint: string; level: number } | null>(null);
   const [isUppercase, setIsUppercase] = useState(uppercaseKeyboard);
+  const [tileReset, setTileReset] = useState(0);
 
   useEffect(() => {
     setInput('');
@@ -56,10 +62,10 @@ export const ListenWriteGame: React.FC<ListenWriteGameProps> = ({
     speechService.speakWord(currentWord.word, true);
   };
 
-  const handleCheck = () => {
-    if (!input.trim() || status === 'correct') return;
+  const handleCheck = (answer: string = input) => {
+    if (!answer.trim() || status === 'correct') return;
 
-    const result = validateSpelling(input, currentWord.word);
+    const result = validateSpelling(answer, currentWord.word);
 
     if (result.isCorrect) {
       soundService.playCorrect();
@@ -70,7 +76,7 @@ export const ListenWriteGame: React.FC<ListenWriteGameProps> = ({
       soundService.playGentleTryAgain();
       setStatus('try-again');
       setFeedbackMsg(result.feedbackMessage);
-      onWordMistake(input);
+      onWordMistake(answer);
     }
   };
 
@@ -104,7 +110,9 @@ export const ListenWriteGame: React.FC<ListenWriteGameProps> = ({
       <div className="w-full bg-white rounded-3xl p-6 sm:p-8 border border-sky-200 shadow-sm flex flex-col items-center text-center">
         <div className="w-full flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-500 mb-4">
           <span className="text-sky-700">Listen & Write Dictation</span>
-          <span className="text-slate-400">{lettersNeeded} Letters</span>
+          <span className="text-slate-400">
+            {useSoundTiles ? `${wordTiles(currentWord).length} Sounds` : `${lettersNeeded} Letters`}
+          </span>
         </div>
 
         {/* Big Audio Speaker Action Button */}
@@ -129,9 +137,23 @@ export const ListenWriteGame: React.FC<ListenWriteGameProps> = ({
         </div>
 
         <p className="text-slate-500 text-sm mt-3">
-          Tap the speaker to hear the word, then type it below!
+          {useSoundTiles
+            ? 'Tap the speaker to hear the word, then build it with the sound tiles!'
+            : 'Tap the speaker to hear the word, then type it below!'}
         </p>
 
+        {useSoundTiles ? (
+          <div className="mt-4 w-full">
+            <SoundTileAnswer
+              word={currentWord}
+              uppercase={isUppercase}
+              locked={status === 'correct'}
+              onComplete={(spelled) => handleCheck(spelled)}
+              resetKey={tileReset}
+            />
+          </div>
+        ) : (
+        <>
         {/* Visual Letter Boxes representation */}
         <div className="flex justify-center gap-2 my-4">
           {Array.from({ length: lettersNeeded }).map((_, idx) => {
@@ -166,7 +188,7 @@ export const ListenWriteGame: React.FC<ListenWriteGameProps> = ({
           />
 
           <button
-            onClick={handleCheck}
+            onClick={() => handleCheck()}
             disabled={!input.trim() || status === 'correct'}
             className="h-13 px-5 rounded-2xl bg-sky-600 text-white font-bold text-base hover:bg-sky-700 active:scale-95 disabled:opacity-40 btn-tactile btn-tactile-sky flex items-center gap-1"
           >
@@ -174,6 +196,8 @@ export const ListenWriteGame: React.FC<ListenWriteGameProps> = ({
             <span>Check</span>
           </button>
         </div>
+        </>
+        )}
       </div>
 
       <FeedbackBanner
@@ -187,10 +211,11 @@ export const ListenWriteGame: React.FC<ListenWriteGameProps> = ({
         onRetry={() => {
           setStatus('idle');
           setInput('');
+          setTileReset((n) => n + 1);
         }}
       />
 
-      {showKeyboard && status !== 'correct' && (
+      {!useSoundTiles && showKeyboard && status !== 'correct' && (
         <div className="w-full mt-4">
           <OnScreenKeyboard
             onKeyPress={handleKeyPress}
