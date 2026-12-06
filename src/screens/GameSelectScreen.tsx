@@ -3,6 +3,7 @@ import { GameMode, LearningLevel, WordCategory } from '../types';
 import { CATEGORIES, LEVEL_DESCRIPTIONS } from '../data/vocabulary';
 import { Sparkles, Play, Volume2, ArrowLeft } from 'lucide-react';
 import { soundService } from '../services/soundService';
+import { wordPoolService } from '../services/wordPoolService';
 
 interface GameSelectScreenProps {
   onStartGame: (gameMode: GameMode, level: LearningLevel, categoryFilter?: WordCategory) => void;
@@ -118,6 +119,9 @@ const GAME_DEFINITIONS: GameDefinition[] = [
   },
 ];
 
+/** Sentence games start in Grade 3, as in class where writing grows from words to sentences. */
+const SENTENCE_GAMES: GameMode[] = ['complete-sentence', 'sentence-scramble'];
+
 export const GameSelectScreen: React.FC<GameSelectScreenProps> = ({
   onStartGame,
   currentLevel,
@@ -125,6 +129,11 @@ export const GameSelectScreen: React.FC<GameSelectScreenProps> = ({
 }) => {
   const [selectedLevel, setSelectedLevel] = useState<LearningLevel>(currentLevel);
   const [selectedCategory, setSelectedCategory] = useState<WordCategory | 'all'>('all');
+
+  const earlyGrade = wordPoolService.isEarlyGrade();
+  const games = earlyGrade
+    ? GAME_DEFINITIONS.filter((game) => !SENTENCE_GAMES.includes(game.mode))
+    : GAME_DEFINITIONS;
 
   const handleLaunch = (mode: GameMode) => {
     soundService.playTap();
@@ -212,9 +221,15 @@ export const GameSelectScreen: React.FC<GameSelectScreenProps> = ({
         </div>
       </div>
 
+      {earlyGrade && (
+        <p className="text-sm text-slate-600 bg-sky-50 border border-sky-200 rounded-2xl px-4 py-3">
+          Your teacher set Grade {wordPoolService.getGrade()}: build words with sound tiles. Sentence games open in Grade 3.
+        </p>
+      )}
+
       {/* 8+ Game Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {GAME_DEFINITIONS.map((game) => {
+        {games.map((game, index) => {
           return (
             <div
               key={game.mode}
@@ -232,7 +247,8 @@ export const GameSelectScreen: React.FC<GameSelectScreenProps> = ({
                 </div>
 
                 <h3 className="text-xl font-bold text-slate-900 font-heading group-hover:text-amber-800 transition-colors">
-                  {game.title}
+                  {/* Number by position, so hiding sentence games leaves no gaps */}
+                  {`${index + 1}. ${game.title.replace(/^\d+\.\s*/, '')}`}
                 </h3>
 
                 <p className="text-sm text-slate-600 mt-2 leading-relaxed font-medium">

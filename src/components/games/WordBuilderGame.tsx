@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { WordItem } from '../../types';
 import { Volume2, Sparkles, Check, RotateCcw } from 'lucide-react';
 import { speechService } from '../../services/speechService';
 import { soundService } from '../../services/soundService';
 import { FeedbackBanner } from '../FeedbackBanner';
+import { confusableTiles, shuffle, wordTiles } from '../../utils/soundTiles';
 
 interface WordBuilderGameProps {
   currentWord: WordItem;
@@ -24,8 +25,15 @@ export const WordBuilderGame: React.FC<WordBuilderGameProps> = ({
   const [status, setStatus] = useState<'idle' | 'correct' | 'try-again'>('idle');
   const [feedbackMsg, setFeedbackMsg] = useState('');
 
-  // Segment the target word into letters
-  const letters = currentWord.word.split('');
+  // Segment the target word into its sounds (sh, ai ... as one block), or letters if untagged
+  const letters = useMemo(() => wordTiles(currentWord), [currentWord]);
+
+  // For each sound: the right tile and two sounds children often mix it up with.
+  // Worked out once per word so the choices don't jump around while the child plays.
+  const slotChoices = useMemo(
+    () => letters.map((tile) => shuffle([tile, ...confusableTiles(tile, 2)])),
+    [letters]
+  );
 
   useEffect(() => {
     setCurrentSlots(new Array(letters.length).fill(null));
@@ -91,7 +99,7 @@ export const WordBuilderGame: React.FC<WordBuilderGameProps> = ({
         </div>
 
         <p className="text-slate-600 text-sm font-medium mt-2">
-          Build this word sound by sound! Pick the letter for each block:
+          Build this word sound by sound! Pick the sound for each block:
         </p>
 
         {/* Word Construction Blocks */}
@@ -100,18 +108,13 @@ export const WordBuilderGame: React.FC<WordBuilderGameProps> = ({
             const placed = currentSlots[slotIdx];
             const isCorrectChar = placed?.toLowerCase() === targetChar.toLowerCase();
 
-            // Plausible letter choices for this slot: targetChar + 2 distractors
-            const choices = [
-              targetChar,
-              String.fromCharCode(97 + ((targetChar.charCodeAt(0) - 97 + 3) % 26)),
-              String.fromCharCode(97 + ((targetChar.charCodeAt(0) - 97 + 7) % 26)),
-            ].sort(() => 0.5 - Math.random());
+            const choices = slotChoices[slotIdx] ?? [targetChar];
 
             return (
               <div key={slotIdx} className="flex flex-col items-center gap-2">
                 <button
                   onClick={() => handleClearSlot(slotIdx)}
-                  className={`w-14 h-16 sm:w-18 sm:h-20 rounded-2xl border-3 flex items-center justify-center text-2xl sm:text-3xl font-black font-mono shadow-sm transition-all ${
+                  className={`min-w-14 h-16 sm:min-w-18 sm:h-20 px-2 rounded-2xl border-3 flex items-center justify-center text-2xl sm:text-3xl font-black font-mono shadow-sm transition-all ${
                     placed
                       ? status === 'correct'
                         ? 'border-emerald-500 bg-emerald-100 text-emerald-950 scale-105'
@@ -132,7 +135,7 @@ export const WordBuilderGame: React.FC<WordBuilderGameProps> = ({
                       <button
                         key={c}
                         onClick={() => handlePickLetter(slotIdx, c)}
-                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-100 border border-emerald-300 text-emerald-900 font-bold text-xs hover:bg-emerald-200 active:scale-90 transition-transform"
+                        className="min-w-8 h-8 sm:min-w-9 sm:h-9 px-1 rounded-lg bg-emerald-100 border border-emerald-300 text-emerald-900 font-bold text-xs hover:bg-emerald-200 active:scale-90 transition-transform"
                       >
                         {uppercaseKeyboard ? c.toUpperCase() : c.toLowerCase()}
                       </button>

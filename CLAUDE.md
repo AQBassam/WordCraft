@@ -71,6 +71,9 @@ the browser.
   v2), `wordPoolService` (which words are open at the phonics stage the teacher set in the
   dashboard; all words when it is off), `soundService`, `speechService` (browser text-to-speech).
 - `src/utils/spellingValidation.ts`: answer checking.
+- `src/utils/soundTiles.ts` and `src/components/SoundTileAnswer.tsx`: sound tiles (one tile per
+  grapheme, e.g. `sh`). When the teacher's stage is Grade 1–2, children build words from tiles
+  instead of typing and the sentence games are hidden (`wordPoolService.isEarlyGrade()`).
 
 ## Editing vocabulary
 

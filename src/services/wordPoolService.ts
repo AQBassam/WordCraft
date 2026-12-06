@@ -1,6 +1,6 @@
-import type { WordItem } from '../types';
+import type { Grade, WordItem } from '../types';
 import { VOCABULARY_LIST } from '../data/vocabulary';
-import { isWordOpen, stageIndex } from '../data/phonics';
+import { PHONICS_STAGES, isWordOpen, stageIndex } from '../data/phonics';
 
 /**
  * Which words a child may be given.
@@ -18,6 +18,21 @@ class WordPoolService {
 
   public getReachedStage(): string | undefined {
     return this.reachedStage;
+  }
+
+  /** The class's grade, from the stage the teacher set; undefined when no stage is set. */
+  public getGrade(): Grade | undefined {
+    return PHONICS_STAGES.find((stage) => stage.id === this.reachedStage)?.grade;
+  }
+
+  /**
+   * Grades 1-2 build words from sound tiles instead of typing, and don't get sentence games
+   * yet (as in class, where writing grows from words to sentences in Grades 3-4).
+   * With no stage set, nothing changes.
+   */
+  public isEarlyGrade(): boolean {
+    const grade = this.getGrade();
+    return grade !== undefined && grade <= 2;
   }
 
   /** Words open at a stage (default: the stage the teacher set). All words when no stage is set. */

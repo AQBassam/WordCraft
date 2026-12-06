@@ -6,6 +6,7 @@ import { soundService } from '../../services/soundService';
 import { validateSpelling, getProgressiveHint } from '../../utils/spellingValidation';
 import { FeedbackBanner } from '../FeedbackBanner';
 import { OnScreenKeyboard } from '../OnScreenKeyboard';
+import { SoundTileAnswer } from '../SoundTileAnswer';
 
 interface PictureWordGameProps {
   currentWord: WordItem;
@@ -14,6 +15,8 @@ interface PictureWordGameProps {
   onNextWord: () => void;
   showKeyboard: boolean;
   uppercaseKeyboard: boolean;
+  /** Grades 1-2: build the word from sound tiles instead of typing. */
+  useSoundTiles?: boolean;
 }
 
 export const PictureWordGame: React.FC<PictureWordGameProps> = ({
@@ -23,6 +26,7 @@ export const PictureWordGame: React.FC<PictureWordGameProps> = ({
   onNextWord,
   showKeyboard,
   uppercaseKeyboard,
+  useSoundTiles = false,
 }) => {
   const [input, setInput] = useState('');
   const [status, setStatus] = useState<'idle' | 'correct' | 'try-again'>('idle');
@@ -30,6 +34,7 @@ export const PictureWordGame: React.FC<PictureWordGameProps> = ({
   const [hintLevel, setHintLevel] = useState(0);
   const [hintContent, setHintContent] = useState<{ title: string; hint: string; level: number } | null>(null);
   const [isUppercase, setIsUppercase] = useState(uppercaseKeyboard);
+  const [tileReset, setTileReset] = useState(0);
 
   useEffect(() => {
     // Reset state for new word
@@ -45,10 +50,10 @@ export const PictureWordGame: React.FC<PictureWordGameProps> = ({
     speechService.speakWord(currentWord.word);
   };
 
-  const handleCheck = () => {
-    if (!input.trim() || status === 'correct') return;
+  const handleCheck = (answer: string = input) => {
+    if (!answer.trim() || status === 'correct') return;
 
-    const result = validateSpelling(input, currentWord.word);
+    const result = validateSpelling(answer, currentWord.word);
 
     if (result.isCorrect) {
       soundService.playCorrect();
@@ -59,7 +64,7 @@ export const PictureWordGame: React.FC<PictureWordGameProps> = ({
       soundService.playGentleTryAgain();
       setStatus('try-again');
       setFeedbackMsg(result.feedbackMessage);
-      onWordMistake(input);
+      onWordMistake(answer);
     }
   };
 
@@ -111,7 +116,19 @@ export const PictureWordGame: React.FC<PictureWordGameProps> = ({
           "{currentWord.definition}"
         </p>
 
-        {/* Letter Boxes / Active Input */}
+        {/* Grades 1-2: build the word from sound tiles */}
+        {useSoundTiles ? (
+          <div className="mt-5 w-full">
+            <SoundTileAnswer
+              word={currentWord}
+              uppercase={isUppercase}
+              locked={status === 'correct'}
+              onComplete={(spelled) => handleCheck(spelled)}
+              resetKey={tileReset}
+            />
+          </div>
+        ) : (
+        /* Letter Boxes / Active Input */
         <div className="mt-5 w-full max-w-md">
           <div className="flex items-center justify-center gap-2 mb-3">
             <input
@@ -128,7 +145,7 @@ export const PictureWordGame: React.FC<PictureWordGameProps> = ({
             />
 
             <button
-              onClick={handleCheck}
+              onClick={() => handleCheck()}
               disabled={!input.trim() || status === 'correct'}
               className="h-14 px-5 rounded-2xl bg-amber-600 text-white font-bold text-lg hover:bg-amber-700 active:scale-95 disabled:opacity-40 disabled:hover:bg-amber-600 btn-tactile btn-tactile-amber flex items-center justify-center gap-1 shrink-0"
               title="Check answer"
@@ -143,6 +160,7 @@ export const PictureWordGame: React.FC<PictureWordGameProps> = ({
             Letters: {input.length} / {currentWord.word.length}
           </div>
         </div>
+        )}
       </div>
 
       {/* Smart Supportive Feedback Banner */}
@@ -157,11 +175,12 @@ export const PictureWordGame: React.FC<PictureWordGameProps> = ({
         onRetry={() => {
           setStatus('idle');
           setInput('');
+          setTileReset((n) => n + 1);
         }}
       />
 
       {/* Accessible On-Screen Keyboard */}
-      {showKeyboard && status !== 'correct' && (
+      {!useSoundTiles && showKeyboard && status !== 'correct' && (
         <div className="w-full mt-4">
           <OnScreenKeyboard
             onKeyPress={handleKeyPress}

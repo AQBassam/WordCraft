@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { GameMode, LearningLevel, WordItem, WordCategory, AppSettings } from '../types';
 import { progressService } from '../services/progressService';
+import { wordPoolService } from '../services/wordPoolService';
 import { soundService } from '../services/soundService';
 import { ArrowLeft, Sparkles, SkipForward, Keyboard } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -49,6 +50,9 @@ export const GameScreen: React.FC<GameScreenProps> = ({
   const [starsRound, setStarsRound] = useState(0);
   const [hasAnsweredCurrent, setHasAnsweredCurrent] = useState(false);
   const [showKeyboard, setShowKeyboard] = useState(settings.showOnScreenKeyboard);
+
+  // Grades 1-2 (from the teacher's stage) build words from sound tiles instead of typing
+  const useSoundTiles = wordPoolService.isEarlyGrade();
 
   const ROUND_LENGTH = gameMode === 'memory-match' ? 1 : 5; // Memory match plays full 8-card grid
 
@@ -160,6 +164,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({
 
         {/* Right Tools (Keyboard toggle & Round Stars) */}
         <div className="flex items-center gap-2">
+          {!useSoundTiles && (
           <button
             onClick={() => {
               soundService.playTap();
@@ -174,6 +179,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({
           >
             <Keyboard className="w-4 h-4" />
           </button>
+          )}
 
           <div className="flex items-center gap-1 px-3 py-1 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-bold text-xs sm:text-sm">
             <Sparkles className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
@@ -201,6 +207,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({
             onNextWord={handleNextWord}
             showKeyboard={showKeyboard}
             uppercaseKeyboard={settings.uppercaseKeyboard}
+            useSoundTiles={useSoundTiles}
           />
         )}
 
@@ -212,6 +219,7 @@ export const GameScreen: React.FC<GameScreenProps> = ({
             onNextWord={handleNextWord}
             showKeyboard={showKeyboard}
             uppercaseKeyboard={settings.uppercaseKeyboard}
+            useSoundTiles={useSoundTiles}
           />
         )}
 
