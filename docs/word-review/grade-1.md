@@ -40,7 +40,7 @@ Semester 1. New sounds: g, o, c, k, ck.
 | 👩 | **mom** | أُمّ | Mom gave me a warm hug before school. | in the app / في التطبيق | |
 | 🧢 | **cap** | قُبَّعَةٌ رِيَاضِيَّة | The baseball player adjusted his team cap in the sun. | in the app / في التطبيق | |
 | 🧦 | **sock** | جَوْرَب | He pulled a cozy striped wool sock onto his cold foot. | in the app / في التطبيق | |
-| 🪀 | **top** | دُوَّامَة | He spun the bright wooden top across the smooth floor. | in the app / في التطبيق | |
+| 🌀 | **top** | دُوَّامَة | He spun the bright wooden top across the smooth floor. | in the app / في التطبيق | |
 | 🪴 | **pot** | قِدْر | We planted a red tulip bulb in the clay flower pot. | in the app / في التطبيق | |
 
 ## g1-s1-4: e, u, r
@@ -53,7 +53,7 @@ Semester 1. New sounds: e, u, r. Sight words: I, no, go.
 | 🔟 | **ten** | عَشَرَة | I have ten fingers on my hands. | 🆕 new, needs review / جديدة | |
 | 🏃 | **run** | يَرْكُض | We run in the school yard at break time. | 🆕 new, needs review / جديدة | |
 | 🦆 | **duck** | بَطَّة | A yellow duck swims across the quiet pond. | in the app / في التطبيق | |
-| 🧶 | **rug** | سَجَّادَة | Our fluffy cat snoozes happily on the living room rug. | in the app / في التطبيق | |
+| 🏠 | **rug** | سَجَّادَة | Our fluffy cat snoozes happily on the living room rug. | in the app / في التطبيق | |
 | 🖊️ | **pen** | قَلَم | She wrote her name in ink with a blue pen. | in the app / في التطبيق | |
 | 🔴 | **red** | أَحْمَر | She tied a bright red ribbon in her hair. | in the app / في التطبيق | |
 | ☀️ | **sun** | شَمْس | The warm sun shone brightly on the playground. | in the app / في التطبيق | |
@@ -101,7 +101,7 @@ Semester 2. New sounds: y, z, zz, qu. Sight words: he, she, we, me, be.
 
 | | Word | المعنى | Sentence | Status / الحالة | Note / ملاحظة |
 |---|---|---|---|---|---|
-| 🤐 | **zip** | سَحَّاب | Be sure to zip your warm winter parka all the way up. | in the app / في التطبيق | |
+| 🤐 | **zip** | سَحَّاب | Zip your school bag so your books stay inside. | in the app / في التطبيق | |
 
 ## g1-s2-3: sh, ch, th, ng, nk
 
@@ -133,7 +133,7 @@ Semester 2. New sounds: (no new sounds).
 | 🥛 | **milk** | حَلِيب | Drink a cold glass of milk with your afternoon snack. | in the app / في التطبيق | |
 | 💡 | **lamp** | مِصْبَاح | Turn on the desk lamp so you can read comfortably. | in the app / في التطبيق | |
 | ⏰ | **clock** | سَاعَة | The wall clock struck eight o’clock in the morning. | in the app / في التطبيق | |
-| 🪑 | **desk** | مَكْتَب | The teacher placed clean paper on each student desk. | in the app / في التطبيق | |
+| 🏫 | **desk** | مَكْتَب | The teacher placed clean paper on each student desk. | in the app / في التطبيق | |
 | ⚫ | **black** | أَسْوَد | The little kitten had smooth black fur and white paws. | in the app / في التطبيق | |
 | ✋ | **hand** | يَد | Raise your right hand if you know the spelling answer. | in the app / في التطبيق | |
 | 🚛 | **truck** | شَاحِنَة | The big red fire truck hurried down the avenue. | in the app / في التطبيق | |

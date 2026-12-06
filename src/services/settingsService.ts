@@ -18,6 +18,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   uppercaseKeyboard: false,
   showOnScreenKeyboard: true,
   reducedMotion: false,
+  showArabicTranslation: true,
 };
 
 class SettingsService {
