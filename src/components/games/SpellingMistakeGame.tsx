@@ -3,7 +3,7 @@ import { WordItem } from '../../types';
 import { Volume2, Sparkles, Check, AlertCircle } from 'lucide-react';
 import { speechService } from '../../services/speechService';
 import { soundService } from '../../services/soundService';
-import { VOCABULARY_LIST } from '../../data/vocabulary';
+import { wordPoolService } from '../../services/wordPoolService';
 import { FeedbackBanner } from '../FeedbackBanner';
 
 interface SpellingMistakeGameProps {
@@ -47,9 +47,10 @@ export const SpellingMistakeGame: React.FC<SpellingMistakeGameProps> = ({
       iconEmoji: currentWord.iconEmoji,
     };
 
-    // Pick 2 other words spelled correctly from the vocabulary list
-    const otherWords = VOCABULARY_LIST.filter((w) => w.id !== currentWord.id && w.difficulty <= currentWord.difficulty);
-    const shuffledOthers = [...otherWords].sort(() => 0.5 - Math.random()).slice(0, 2);
+    // 2 other words spelled correctly: taught words first, no harder than this one preferred
+    const shuffledOthers = wordPoolService.extraWords(currentWord, 2, {
+      prefer: (w) => w.difficulty <= currentWord.difficulty,
+    });
 
     const correctCards: WordCardOption[] = shuffledOthers.map((w, idx) => ({
       id: `correct-card-${idx}`,

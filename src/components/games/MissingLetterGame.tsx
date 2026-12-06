@@ -4,6 +4,27 @@ import { Volume2, Sparkles, Check } from 'lucide-react';
 import { speechService } from '../../services/speechService';
 import { soundService } from '../../services/soundService';
 import { FeedbackBanner } from '../FeedbackBanner';
+import { VOCABULARY_LIST } from '../../data/vocabulary';
+import { wordPoolService } from '../../services/wordPoolService';
+import { shuffle } from '../../utils/soundTiles';
+
+/**
+ * Words a wrong letter must not spell: the app's words and common short words children know,
+ * so a missing-letter puzzle has only one right answer.
+ */
+const REAL_WORDS = new Set([
+  ...VOCABULARY_LIST.map((w) => w.word),
+  'bad', 'bag', 'bat', 'bed', 'beg', 'bet', 'big', 'bin', 'bit', 'bud', 'bug', 'bun', 'but',
+  'can', 'cap', 'cop', 'cot', 'cub', 'cup', 'cut', 'dig', 'dim', 'dot', 'dug', 'fan', 'fat', 'fig', 'fin',
+  'fit', 'fun', 'got', 'gum', 'had', 'gap', 'has', 'hat', 'hen', 'hid', 'him', 'hip', 'his',
+  'hit', 'hop', 'hot', 'hug', 'hum', 'hut', 'jam', 'jet', 'jog', 'kid', 'kit', 'led', 'leg',
+  'let', 'lid', 'lip', 'lit', 'log', 'lot', 'mad', 'man', 'map', 'mat', 'men', 'met', 'mix',
+  'mop', 'mud', 'mug', 'nap', 'net', 'nod', 'not', 'nut', 'pad', 'pan', 'pat', 'peg', 'pen',
+  'pet', 'pin', 'pit', 'pod', 'pop', 'pot', 'pun', 'pup', 'rag', 'ram', 'ran', 'rat',
+  'red', 'rib', 'rid', 'rig', 'rip', 'rod', 'rot', 'rub', 'rug', 'run', 'sad', 'sat', 'set', 'sip',
+  'sit', 'six', 'sob', 'sun', 'tab', 'tag', 'tan', 'tap', 'ten', 'tin', 'tip', 'top', 'tub',
+  'tug', 'van', 'vet', 'wag', 'web', 'wet', 'wig', 'win', 'yes', 'yet', 'zip',
+]);
 
 interface MissingLetterGameProps {
   currentWord: WordItem;
@@ -34,18 +55,25 @@ export const MissingLetterGame: React.FC<MissingLetterGameProps> = ({
 
     const correctLetter = currentWord.word[targetIdx].toLowerCase();
 
-    // Generate 3 plausible distractor letters
+    // 3 wrong letters: a vowel for a vowel, a consonant for a consonant, letters the class has
+    // been taught when there are enough, and never a letter that makes another real word
+    // (in c_t, "u" would give "cut": two right answers).
+    const word = currentWord.word.toLowerCase();
     const alphabet = 'abcdefghijklmnopqrstuvwxyz'.split('');
     const commonVowels = ['a', 'e', 'i', 'o', 'u'];
     const isVowel = commonVowels.includes(correctLetter);
+    const sameKind = alphabet.filter((c) => commonVowels.includes(c) === isVowel);
+    const taught = wordPoolService.taughtLetters();
+    const makesWord = (c: string) =>
+      REAL_WORDS.has(word.slice(0, targetIdx) + c + word.slice(targetIdx + 1));
+    const usable = (letters: string[]) => letters.filter((c) => c !== correctLetter && !makesWord(c));
 
-    const distractorPool = isVowel
-      ? commonVowels.filter((v) => v !== correctLetter)
-      : alphabet.filter((c) => c !== correctLetter);
-
-    // Shuffle and pick 3
-    const shuffledPool = [...distractorPool].sort(() => 0.5 - Math.random());
-    const pickedDistractors = shuffledPool.slice(0, 3);
+    const taughtSameKind = usable(sameKind.filter((c) => taught.includes(c)));
+    const distractorPool = [
+      ...shuffle(taughtSameKind),
+      ...shuffle(usable(sameKind).filter((c) => !taughtSameKind.includes(c))),
+    ];
+    const pickedDistractors = distractorPool.slice(0, 3);
 
     // Combine and shuffle options
     const allOpts = [correctLetter, ...pickedDistractors].sort(() => 0.5 - Math.random());

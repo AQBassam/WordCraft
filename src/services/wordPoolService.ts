@@ -2,6 +2,8 @@ import type { Grade, WordItem } from '../types';
 import { VOCABULARY_LIST } from '../data/vocabulary';
 import { PHONICS_STAGES, isWordOpen, stageIndex } from '../data/phonics';
 
+const shuffle = <T,>(items: T[]): T[] => [...items].sort(() => 0.5 - Math.random());
+
 /**
  * Which words a child may be given.
  *
@@ -39,6 +41,53 @@ class WordPoolService {
   public openWords(stageId: string | undefined = this.reachedStage): WordItem[] {
     if (!stageId) return VOCABULARY_LIST;
     return VOCABULARY_LIST.filter((word) => isWordOpen(word, stageId));
+  }
+
+  /**
+   * Extra words a game shows next to the current word (wrong choices, other cards, pairs).
+   *
+   * Taught words come first, so children read words whose sounds they know; other words fill in
+   * only when too few taught words fit. Words that `fit` are required; words that are
+   * `preferred` (same topic, say) come before the rest. Never returns the current word, or two
+   * words spelled the same (orange the fruit and orange the colour).
+   */
+  public extraWords(
+    current: WordItem,
+    count: number,
+    options: { fits?: (word: WordItem) => boolean; prefer?: (word: WordItem) => boolean } = {}
+  ): WordItem[] {
+    const fits = options.fits ?? (() => true);
+    const prefer = options.prefer ?? (() => true);
+    const open = this.openWords().filter(fits);
+    const all = VOCABULARY_LIST.filter(fits);
+    const groups = [
+      open.filter(prefer),
+      open,
+      all.filter(prefer),
+      all,
+    ];
+
+    const chosen: WordItem[] = [];
+    const spellings = new Set([current.word]);
+    for (const group of groups) {
+      for (const word of shuffle(group)) {
+        if (chosen.length === count) return chosen;
+        if (word.id === current.id || spellings.has(word.word)) continue;
+        chosen.push(word);
+        spellings.add(word.word);
+      }
+    }
+    return chosen;
+  }
+
+  /**
+   * Single letters the class has been taught, for letter choices (all 26 when no stage is set).
+   */
+  public taughtLetters(): string[] {
+    const reached = this.reachedStage ? stageIndex(this.reachedStage) : PHONICS_STAGES.length - 1;
+    return PHONICS_STAGES.slice(0, reached + 1)
+      .flatMap((stage) => stage.graphemes)
+      .filter((g) => /^[a-z]$/.test(g));
   }
 
   /**
