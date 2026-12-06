@@ -21,7 +21,7 @@ export const PHONICS_STAGES: PhonicsStage[] = [
   { id: 'g1-s1-2', grade: 1, semester: 1, label: 'More letters', example: 'pin, man', graphemes: ['i', 'n', 'm', 'd'], trickyWords: ['the', 'to'] },
   { id: 'g1-s1-3', grade: 1, semester: 1, label: 'g, o, c, k, ck', example: 'dog, sock', graphemes: ['g', 'o', 'c', 'k', 'ck'], trickyWords: [] },
   { id: 'g1-s1-4', grade: 1, semester: 1, label: 'e, u, r', example: 'red, sun', graphemes: ['e', 'u', 'r'], trickyWords: ['I', 'no', 'go'] },
-  { id: 'g1-s1-5', grade: 1, semester: 1, label: 'h, b, f, l and double letters', example: 'hat, bell', graphemes: ['h', 'b', 'f', 'ff', 'l', 'll', 'ss'], trickyWords: ['into'] },
+  { id: 'g1-s1-5', grade: 1, semester: 1, label: 'h, b, f, l and double letters', example: 'hat, bell', graphemes: ['h', 'b', 'f', 'ff', 'l', 'll', 'ss', 'gg'], trickyWords: ['into'] },
 
   // ---------- Grade 1, semester 2: last letters, first digraphs, blends ----------
   { id: 'g1-s2-1', grade: 1, semester: 2, label: 'j, v, w, x', example: 'jam, box', graphemes: ['j', 'v', 'w', 'x'], trickyWords: [] },
