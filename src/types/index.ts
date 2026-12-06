@@ -125,6 +125,12 @@ export interface AppSettings {
   showOnScreenKeyboard: boolean;
   reducedMotion: boolean;
   showArabicTranslation?: boolean;
+  /**
+   * Set by the teacher: the last phonics stage the class has been taught (a PHONICS_STAGES id).
+   * When set, games only give words whose sounds have been taught. When unset, words are
+   * chosen by level as before.
+   */
+  phonicsStage?: string;
 }
 
 export type ScreenType =

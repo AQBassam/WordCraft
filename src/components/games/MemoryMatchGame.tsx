@@ -3,7 +3,7 @@ import { WordItem } from '../../types';
 import { Volume2, Sparkles, RotateCcw, Trophy } from 'lucide-react';
 import { speechService } from '../../services/speechService';
 import { soundService } from '../../services/soundService';
-import { VOCABULARY_LIST } from '../../data/vocabulary';
+import { wordPoolService } from '../../services/wordPoolService';
 import confetti from 'canvas-confetti';
 
 interface MemoryCard {
@@ -42,7 +42,8 @@ export const MemoryMatchGame: React.FC<MemoryMatchGameProps> = ({
 
   const startNewGame = () => {
     // Select 4 words (currentWord + 3 related words)
-    const pool = VOCABULARY_LIST.filter(
+    // Extra pairs come from words the class has been taught (all words if fewer than 4 are open).
+    const pool = wordPoolService.pool(4).filter(
       (w) => w.id !== currentWord.id && (w.category === currentWord.category || w.difficulty === currentWord.difficulty)
     );
     const chosenExtras = [...pool].sort(() => 0.5 - Math.random()).slice(0, 3);

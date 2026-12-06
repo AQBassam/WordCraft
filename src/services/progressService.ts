@@ -1,8 +1,8 @@
 import { UserProgress, LearningLevel, GameMode, WordItem, WordProgress, Badge } from '../types';
 import { VOCABULARY_LIST } from '../data/vocabulary';
+import { wordPoolService } from './wordPoolService';
 
 const STORAGE_KEY = 'wordcraft_jr_progress_v2';
-const SETTINGS_KEY = 'wordcraft_jr_settings_v2';
 
 export const INITIAL_BADGES: Badge[] = [
   {
@@ -275,6 +275,9 @@ class ProgressService {
    * Adaptive word selector:
    * Prioritizes weak words first, then unmastered words matching the current level,
    * then familiar mastered words for reinforcement.
+   *
+   * When the teacher has set a phonics stage, only words whose sounds have been taught are
+   * used (the level is ignored), and words for the newest sounds come up more often.
    */
   public getAdaptiveWords(
     gameMode: GameMode,
@@ -282,18 +285,29 @@ class ProgressService {
     count: number = 5,
     categoryFilter?: string
   ): WordItem[] {
-    let pool = VOCABULARY_LIST.filter(item => {
-      // Must be compatible with game mode
-      const isCompat = item.compatibleGames.includes(gameMode);
-      // Level check: allow items up to current level or selected level
-      const isLevelMatch = item.difficulty === level || item.difficulty === (level - 1);
-      // Optional category check
-      const isCategoryMatch = !categoryFilter || item.category === categoryFilter;
-      return isCompat && (isLevelMatch || !level) && isCategoryMatch;
-    });
+    const isCompat = (item: WordItem) => item.compatibleGames.includes(gameMode);
+    const isCategoryMatch = (item: WordItem) => !categoryFilter || item.category === categoryFilter;
+    const reachedStage = wordPoolService.getReachedStage();
 
-    if (pool.length < count) {
-      pool = VOCABULARY_LIST.filter(item => item.compatibleGames.includes(gameMode));
+    let pool: WordItem[] = [];
+    if (reachedStage) {
+      const taught = wordPoolService.openWords(reachedStage).filter(isCompat);
+      pool = taught.filter(isCategoryMatch);
+      // Too few taught words in this theme: use all taught words rather than untaught ones.
+      if (pool.length < count) pool = taught;
+    }
+
+    // No stage set (or no taught word fits this game yet): choose by level as before.
+    if (pool.length === 0) {
+      pool = VOCABULARY_LIST.filter(item => {
+        // Level check: allow items up to current level or selected level
+        const isLevelMatch = item.difficulty === level || item.difficulty === (level - 1);
+        return isCompat(item) && (isLevelMatch || !level) && isCategoryMatch(item);
+      });
+
+      if (pool.length < count) {
+        pool = VOCABULARY_LIST.filter(isCompat);
+      }
     }
 
     // Score items for adaptive prioritization
@@ -319,6 +333,18 @@ class ProgressService {
     });
 
     scored.sort((a, b) => b.weight - a.weight);
+
+    if (reachedStage) {
+      // About 3 in 5 words practise the newest sounds; the rest review earlier sounds.
+      const newest = scored.filter(s => s.item.stage === reachedStage);
+      const earlier = scored.filter(s => s.item.stage !== reachedStage);
+      const newestCount = Math.min(newest.length, Math.ceil(count * 0.6));
+      const picked = [...newest.slice(0, newestCount), ...earlier.slice(0, count - newestCount)];
+      // Fill any gap (e.g. few earlier words) with the remaining newest words.
+      picked.push(...newest.slice(newestCount, newestCount + count - picked.length));
+      return picked.sort((a, b) => b.weight - a.weight).map(s => s.item);
+    }
+
     return scored.slice(0, count).map(s => s.item);
   }
 

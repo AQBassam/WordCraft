@@ -3,7 +3,7 @@ import { WordItem } from '../../types';
 import { Volume2, Timer, Zap, Check, Sparkles } from 'lucide-react';
 import { speechService } from '../../services/speechService';
 import { soundService } from '../../services/soundService';
-import { VOCABULARY_LIST } from '../../data/vocabulary';
+import { wordPoolService } from '../../services/wordPoolService';
 import confetti from 'canvas-confetti';
 
 interface WordSprintGameProps {
@@ -69,7 +69,8 @@ export const WordSprintGame: React.FC<WordSprintGameProps> = ({
       onCorrectAnswer();
 
       // Pick next word immediately
-      const nextWord = VOCABULARY_LIST[Math.floor(Math.random() * VOCABULARY_LIST.length)];
+      const sprintWords = wordPoolService.pool(1);
+      const nextWord = sprintWords[Math.floor(Math.random() * sprintWords.length)];
       setupQuestion(nextWord);
     } else {
       soundService.playGentleTryAgain();

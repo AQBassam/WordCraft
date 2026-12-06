@@ -67,8 +67,9 @@ the browser.
 - `src/components/games/`: one component per game mode.
 - `src/screens/`: Home, GameSelect, Game, Results, Journey, Settings, TeacherDashboard.
 - `src/services/`: `progressService` (progress in `localStorage` key
-  `wordcraft_jr_progress_v2`), `settingsService` (`wordcraft_jr_settings_v2`), `soundService`,
-  `speechService` (browser text-to-speech).
+  `wordcraft_jr_progress_v2`), `settingsService` (`wordcraft_jr_settings_v3`, copied once from
+  v2), `wordPoolService` (which words are open at the phonics stage the teacher set in the
+  dashboard; all words when it is off), `soundService`, `speechService` (browser text-to-speech).
 - `src/utils/spellingValidation.ts`: answer checking.
 
 ## Editing vocabulary

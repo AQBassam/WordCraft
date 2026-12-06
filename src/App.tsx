@@ -157,6 +157,8 @@ export default function App() {
         {currentScreen === 'teacher-dashboard' && (
           <TeacherDashboard
             progress={progress}
+            settings={settings}
+            onUpdateSettings={(newSettings) => setSettings(newSettings)}
             onBack={() => setCurrentScreen('home')}
           />
         )}
