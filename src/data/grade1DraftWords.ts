@@ -23,7 +23,7 @@ export const GRADE1_DRAFT_WORDS: WordItem[] = [
     arabicMeaning: 'صُنْبُور',
     sampleSentence: 'I turn off the tap to save water.',
     sentenceBlank: 'I turn off the _____ to save water.',
-    commonMisspellings: ['tapp', 'tep', 'tab'],
+    commonMisspellings: ['tapp', 'tep', 'tpa'],
     compatibleGames: G1_GAMES, iconEmoji: '🚰', themeColor: 'sky',
     graphemes: ['t', 'a', 'p'], stage: 'g1-s1-1', pattern: 't',
   },

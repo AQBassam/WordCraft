@@ -50,10 +50,6 @@ const REAL_WORDS = new Set([...WORD_LISTS.flatMap((l) => l.words.map((w) => w.wo
  * They are reported as warnings, not errors; any new problem of the same kind fails the build.
  * Remove an entry once it is fixed.
  */
-const KNOWN_REAL_WORD_MISSPELLINGS = new Set([
-  'bed:bad', 'rug:rag', 'pen:pan', 'pen:pin', 'bag:beg', 'bag:bug', 'dad:bad', 'red:rid', 'boat:boot',
-  'cup:cap', 'bat:bet', 'pan:pen', 'map:mop', 'top:tap', 'kite:kit', 'aunt:ant', 'tap:tab',
-]);
 const KNOWN_SHARED_PICTURES = new Set([
   // A draft word shares the picture of a word in the app (or of another draft).
   '💡', '🌊', '👦', '👧', '👩', '🌸', '🏃', '🍽️', '🦵', '🐑', '🧊',
@@ -118,10 +114,7 @@ for (const { name, words, draft } of WORD_LISTS) for (const item of words) {
   if (item.commonMisspellings.length === 0) fail(where, 'add at least one common misspelling');
   for (const m of item.commonMisspellings) {
     if (m.toLowerCase() === item.word) fail(where, `misspelling "${m}" is the correct spelling`);
-    else if (REAL_WORDS.has(m.toLowerCase())) {
-      const report = KNOWN_REAL_WORD_MISSPELLINGS.has(`${item.id}:${m}`) ? warn : fail;
-      report(where, `misspelling "${m}" is a real word; use a non-word`);
-    }
+    else if (REAL_WORDS.has(m.toLowerCase())) fail(where, `misspelling "${m}" is a real word; use a non-word`);
   }
 
   if (item.compatibleGames.length === 0) fail(where, 'compatibleGames is empty');
