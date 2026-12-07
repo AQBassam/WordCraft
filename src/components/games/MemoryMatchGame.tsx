@@ -47,6 +47,7 @@ export const MemoryMatchGame: React.FC<MemoryMatchGameProps> = ({
     const chosenExtras = wordPoolService.extraWords(currentWord, 3, {
       fits: (w) => w.compatibleGames.includes('memory-match'),
       prefer: (w) => w.category === currentWord.category || w.difficulty === currentWord.difficulty,
+      distinctPictures: true, // never two identical picture cards
     });
     const gameWords = [currentWord, ...chosenExtras];
     setTotalPairs(gameWords.length);

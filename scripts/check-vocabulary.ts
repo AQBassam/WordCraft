@@ -55,10 +55,8 @@ const KNOWN_REAL_WORD_MISSPELLINGS = new Set([
   'cup:cap', 'bat:bet', 'pan:pen', 'map:mop', 'top:tap', 'kite:kit', 'aunt:ant', 'tap:tab',
 ]);
 const KNOWN_SHARED_PICTURES = new Set([
-  // Both words are in the app.
-  '🧥', '🐶', '🐱', '🍳', '🚲', '👩', '👨', '🛌',
   // A draft word shares the picture of a word in the app (or of another draft).
-  '💡', '🌊', '👦', '👧', '🌸', '🏃', '🍽️', '🦵', '🐑', '🧊',
+  '💡', '🌊', '👦', '👧', '👩', '🌸', '🏃', '🍽️', '🦵', '🐑', '🧊',
 ]);
 
 const errors: string[] = [];

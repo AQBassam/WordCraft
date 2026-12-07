@@ -49,12 +49,17 @@ class WordPoolService {
    * Taught words come first, so children read words whose sounds they know; other words fill in
    * only when too few taught words fit. Words that `fit` are required; words that are
    * `preferred` (same topic, say) come before the rest. Never returns the current word, or two
-   * words spelled the same (orange the fruit and orange the colour).
+   * words spelled the same (orange the fruit and orange the colour). With `distinctPictures`, no
+   * two of the words (the current one included) share a picture, so a picture has one answer.
    */
   public extraWords(
     current: WordItem,
     count: number,
-    options: { fits?: (word: WordItem) => boolean; prefer?: (word: WordItem) => boolean } = {}
+    options: {
+      fits?: (word: WordItem) => boolean;
+      prefer?: (word: WordItem) => boolean;
+      distinctPictures?: boolean;
+    } = {}
   ): WordItem[] {
     const fits = options.fits ?? (() => true);
     const prefer = options.prefer ?? (() => true);
@@ -69,12 +74,15 @@ class WordPoolService {
 
     const chosen: WordItem[] = [];
     const spellings = new Set([current.word]);
+    const pictures = new Set([current.iconEmoji]);
     for (const group of groups) {
       for (const word of shuffle(group)) {
         if (chosen.length === count) return chosen;
         if (word.id === current.id || spellings.has(word.word)) continue;
+        if (options.distinctPictures && pictures.has(word.iconEmoji)) continue;
         chosen.push(word);
         spellings.add(word.word);
+        pictures.add(word.iconEmoji);
       }
     }
     return chosen;
